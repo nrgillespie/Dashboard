@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dashboard">
+<meta name="theme-color" content="#0b0d12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Dashboard</title>
+<style>
+:root{--bg:#0b0d12;--card:#151922;--card2:#1c212c;--line:#262d3a;--text:#e9edf4;--muted:#8b94a7;--gold:#f5b700;--good:#3ecf8e;--warn:#ffb020;--bad:#ff5c5c;--blue:#4da3ff;--silver:#c0c7d2;--bronze:#cd8a4f;--plat:#9fe7ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:8px;padding:14px 16px 6px}
+header h1{font-size:22px;margin:0;flex:1}
+header .sub{color:var(--muted);font-size:13px;font-weight:400;display:block}
+main{padding:4px 12px 20px;max-width:640px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0f1218f2;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--muted);font-size:11px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .i{font-size:20px;line-height:1}
+nav button.on{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 .r{margin-left:auto;font-weight:400;color:var(--muted);font-size:13px}
+.muted{color:var(--muted)}.small{font-size:12.5px}.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+.row{display:flex;align-items:center;gap:10px}
+.row>.grow{flex:1;min-width:0}
+.btn{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font:inherit;font-size:14px;cursor:pointer}
+.btn.p{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.btn.s{padding:5px 10px;font-size:13px;border-radius:10px}
+.btn.g{background:transparent}
+.btn.d{color:var(--bad)}
+.btn:disabled{opacity:.4}
+.icon{background:none;border:0;color:var(--muted);font-size:20px;padding:6px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+.chk:last-child{border-bottom:0}
+.box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:15px}
+.chk.done .box{background:var(--good);border-color:var(--good);color:#06140d}
+.chk.done .lbl{color:var(--muted);text-decoration:line-through}
+.chk .meta{margin-left:auto;color:var(--muted);font-size:13px}
+.prompt{border-color:#3a3220;background:linear-gradient(180deg,#1d1a12,#151922)}
+.paused{border-color:#1f3550;background:linear-gradient(180deg,#121c29,#151922)}
+input,select,textarea{background:#0f1218;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:16px;width:100%}
+textarea{min-height:90px}
+label.f{display:block;margin:8px 0 4px;color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card2);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:20px}
+.stat span{color:var(--muted);font-size:12px}
+.bar{height:8px;background:#0f1218;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--muted);margin:2px 4px 2px 0}
+.tag.gold{color:var(--gold);background:#2a2412}.tag.good{color:var(--good);background:#11261c}.tag.warn{color:var(--warn);background:#2a2112}.tag.blue{color:var(--blue);background:#12202f}
+.quote{font-size:18px;line-height:1.35;font-weight:600}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px;margin:8px 0}
+.seg button{flex:1;background:none;border:0;color:var(--muted);padding:8px;border-radius:9px;font:inherit;font-size:14px}
+.seg button.on{background:var(--card);color:var(--text)}
+.list>div{padding:10px 0;border-bottom:1px solid var(--line)}
+.list>div:last-child{border-bottom:0}
+.ach{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ach:last-child{border-bottom:0}
+.ach .grow{flex:1;min-width:0}
+.medal{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none;background:#0f1218;border:2px solid var(--line)}
+.medal.Bronze{border-color:var(--bronze)}.medal.Silver{border-color:var(--silver)}.medal.Gold{border-color:var(--gold)}.medal.Platinum{border-color:var(--plat)}.medal.Bonus{border-color:var(--good)}
+.ach.got .medal.Bronze{background:var(--bronze)}.ach.got .medal.Silver{background:var(--silver)}.ach.got .medal.Gold{background:var(--gold)}.ach.got .medal.Platinum{background:var(--plat)}.ach.got .medal.Bonus{background:var(--good)}
+.ach.miss{opacity:.45}
+.sheet{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet.hidden{display:none}
+.sheet .in{background:var(--card);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sheet .in h3{margin:0 0 10px;display:flex;align-items:center}
+.sheet .in h3 .icon{margin-left:auto}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:min(92vw,420px)}
+.t{background:#1d2230;border:1px solid var(--gold);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px #0008;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.t b{color:var(--gold)}
+@keyframes pop{from{transform:scale(.6) translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .h{color:var(--muted);font-size:11px;padding:4px 0}
+.cal .d{aspect-ratio:1;border-radius:10px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;position:relative;cursor:pointer}
+.cal .d.o{opacity:.25}.cal .d.t{outline:2px solid var(--gold)}.cal .d.sel{background:#2a3242}.cal .d.p{background:#14263a}
+.cal .d .dots{display:flex;gap:2px;height:6px;margin-top:2px}
+.cal .d .dots i{width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.cal .d .dots i.g{background:var(--gold)}
+.ring{width:64px;height:64px;flex:none}
+.foodbtn{display:inline-block;margin:3px;padding:8px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:13px;cursor:pointer;color:var(--text)}
+video{width:100%;border-radius:12px;background:#000}
+.lift{display:grid;grid-template-columns:22px 1fr 54px 54px 64px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.lift input{padding:7px 6px;text-align:center}
+.lift .n{font-size:14px}
+a{color:var(--blue)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="view"></main>
+<nav id="tabs"></nav>
+<div id="sheet" class="sheet hidden"><div class="in" id="sheetIn"></div></div>
+<div id="toast"></div>
+<script>
+'use strict';
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ds = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addD = (s, n) => { const d = parseD(s); d.setDate(d.getDate()+n); return ds(d); };
+const today = () => ds(new Date());
+const dow = s => parseD(s).getDay();
+const daysBetween = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const mkOf = s => s.slice(0, 7);
+const dim = mk => { const [y,m] = mk.split('-').map(Number); return new Date(y, m, 0).getDate(); };
+const fmtD = s => parseD(s).toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+const fmtMk = mk => parseD(mk + '-01').toLocaleDateString('en-US', {month:'long', year:'numeric'});
+const nowHM = () => { const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+const list = s => String(s || '').split(/[,\n;]/).map(x => x.trim().toLowerCase()).filter(Boolean);
+const money = n => '$' + Math.round(n/1000) + 'k';
+const sum = a => a.reduce((x, y) => x + (+y || 0), 0);
+function hash(str){ let h = 2166136261; for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* ---------- state ---------- */
+const KEY = 'noahdash.v1';
+const DEFAULT_FOODS = [
+  ['Chicken breast, cooked, 6 oz',53],['Chicken breast, cooked, 4 oz',35],['Large egg',6],['Egg whites, 1/2 cup',13],
+  ['Greek yogurt, nonfat, 1 cup',23],['Cottage cheese, low-fat, 1 cup',28],['Milk, 1 cup',8],['Whey protein, 1 scoop',24],
+  ['Ground beef 90% lean, cooked, 4 oz',29],['Sirloin steak, cooked, 6 oz',49],['Salmon, cooked, 4 oz',28],['Tuna, canned, 1 can drained',25],
+  ['Shrimp, cooked, 4 oz',27],['Pork chop, cooked, 4 oz',30],['Turkey deli slices, 2 oz',10],['Beef jerky, 1 oz',9],
+  ['Bacon, 2 slices',6],['Cheddar cheese, 1 oz',7],['String cheese, 1 stick',7],['Firm tofu, 3.5 oz',15],
+  ['Edamame, shelled, 1 cup',18],['Lentils, cooked, 1 cup',18],['Black beans, 1/2 cup',8],['Chickpeas, 1/2 cup',7],
+  ['Peanut butter, 2 tbsp',7],['Almonds, 1 oz',6],['Bagel, plain',10],['Whole wheat bread, 1 slice',4],
+  ['Pasta, cooked, 1 cup',8],['Rice, cooked, 1 cup',4],['Oats, 1/2 cup dry',5]
+].map(([name, g]) => ({id: uid(), name, g}));
+const DEFAULT_SHOP = [
+  ['Movie night: pick from your Letterboxd watchlist',100],['Bonus squad session',150],['Lie-in / prompt-free rest day',200],
+  ['Takeout night',600],['V-Bucks for a skin or emote',800],['Thrift budget (Vinted stock)',700],
+  ['Next season\'s battle pass',2500],['New running shoes / gym gear',5000]
+].map(([name, cost]) => ({id: uid(), name, cost}));
+function defaults(){
+  return {
+    v: 1,
+    settings: {
+      intervalsId:'', intervalsKey:'', adzunaId:'', adzunaKey:'',
+      waterGoal: 8, proteinGoal: 0, jobsPerDay: 5, weightGoal: 185, followUpDays: 7, minPay: 55000,
+      habits: [
+        {id:'brush_am', name:'Brush teeth', when:'am'}, {id:'shower', name:'Shower', when:'am'},
+        {id:'floss', name:'Floss', when:'am'}, {id:'mouthwash', name:'Mouthwash', when:'am'},
+        {id:'moisturise', name:'Moisturise', when:'am'}, {id:'brush_pm', name:'Brush teeth', when:'pm'}
+      ],
+      split: {0:'rest', 1:'push', 2:'run', 3:'pull', 4:'run', 5:'legs', 6:'run'},
+      workouts: {
+        push: ['Machine chest press','Incline dumbbell press','Cable lateral raise','Triceps pushdown'],
+        pull: ['Lat pulldown','Seated cable row','Face pull','Dumbbell curl'],
+        legs: ['Leg press','Romanian deadlift','Seated hamstring curl','Calf raise']
+      },
+      boosts: 'sustainability, sustainable, environmental, climate, energy, conservation, recycling, waste, youth, program, nonprofit, non-profit, community, outreach, engagement, fundraising, development, coordinator, assistant, associate, accounts receivable, entry level, entry-level',
+      dealTitle: 'senior, sr., director, principal, vice president, vp, head of, chief, engineer, attorney, nurse, physician',
+      dealText: 'engineering degree, degree in engineering, 5+ years, 6+ years, 7+ years, 8+ years, 10+ years, five years of, seven years, civil service list, permanent in the title, salesforce required, professional engineer, phd required, master\'s degree required',
+      cities: 'Cleveland, Ohio; New York, NY'
+    },
+    days: {}, jobs: [], events: [], foods: DEFAULT_FOODS, pauses: [], shop: DEFAULT_SHOP, spent: [],
+    quotes: {shown: {}, skips: {}, fav: [], custom: []},
+    unlocked: {}, lastBackup: '',
+    garmin: {acts: [], well: [], at: 0, err: ''},
+    feed: {items: [], at: 0, err: '', dismissed: [], saved: []}
+  };
+}
+let S;
+function load(){
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
+  const d = defaults();
+  S = Object.assign(d, raw || {});
+  S.settings = Object.assign(defaults().settings, (raw && raw.settings) || {});
+  S.quotes = Object.assign(defaults().quotes, (raw && raw.quotes) || {});
+  S.garmin = Object.assign(defaults().garmin, (raw && raw.garmin) || {});
+  S.feed = Object.assign(defaults().feed, (raw && raw.feed) || {});
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) { toast('Could not save: storage is full or blocked'); } }
+load();
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e) {}
+
+const UI = {tab: 'today', calSel: today(), calMk: mkOf(today()), jobsSeg: 'feed', fitSeg: 'overview'};
+
+/* ---------- day model ---------- */
+const EMPTY = Object.freeze({h:{}, water:0, protein:[], lifts:[], runs:[]});
+const getD = date => S.days[date] || EMPTY;
+const D = date => { const d = S.days[date] || (S.days[date] = {h:{}, water:0, protein:[], lifts:[], runs:[]}); d.h ||= {}; d.protein ||= []; d.lifts ||= []; d.runs ||= []; d.water ||= 0; return d; };
+const CATS = {hygiene:'Hygiene', workout:'Workouts', lifts:'Lift logging', weigh:'Weigh-in', jobs:'Job applications', water:'Water', protein:'Protein', sauna:'Sauna'};
+const isPaused = (cat, date) => S.pauses.some(p => p.cats.includes(cat) && date >= p.start && (!p.end || date <= p.end));
+const dayType = date => S.settings.split[dow(date)] || 'rest';
+const isLiftType = t => ['push','pull','legs','upper','lower','full'].includes(t);
+const actsOn = date => S.garmin.acts.filter(a => (a.date || '') === date);
+const isRun = a => /run/i.test(a.type || '');
+const isStrength = a => /weight|strength/i.test(a.type || '');
+const runMiles = date => sum(actsOn(date).filter(isRun).map(a => (a.distance || 0) / 1609.34)) + sum(getD(date).runs.map(r => r.mi));
+const proteinOn = date => sum(getD(date).protein.map(p => p.g));
+const jobsOn = date => S.jobs.filter(j => j.date === date && j.status !== 'Saved').length;
+function workoutDone(date){
+  const d = getD(date), t = dayType(date);
+  if (d.workout) return true;
+  const acts = actsOn(date);
+  if (t === 'run') return acts.some(isRun) || d.runs.length > 0;
+  if (isLiftType(t)) return d.lifts.length > 0 || acts.some(isStrength);
+  return acts.length > 0 || d.lifts.length > 0 || d.runs.length > 0;
+}
+const anyWorkout = date => { const d = getD(date); return !!d.workout || d.lifts.length > 0 || d.runs.length > 0 || actsOn(date).length > 0; };
+function items(date){
+  const d = getD(date), s = S.settings, out = [];
+  if (!isPaused('hygiene', date)) for (const h of s.habits) out.push({key:'h:'+h.id, label:h.name + (h.when === 'pm' ? ' (night)' : ''), cat:'hygiene', when:h.when, done:!!d.h[h.id]});
+  const t = dayType(date);
+  if (t !== 'rest' && !isPaused('workout', date)) out.push({key:'workout', label:'Workout: ' + typeName(t), cat:'workout', done:workoutDone(date)});
+  if (!isPaused('weigh', date)) out.push({key:'weigh', label:'Morning weigh-in', cat:'weigh', done:d.weight != null});
+  if (s.jobsPerDay > 0 && !isPaused('jobs', date)) out.push({key:'jobs', label:'Job applications', cat:'jobs', done:jobsOn(date) >= s.jobsPerDay});
+  if (s.waterGoal > 0 && !isPaused('water', date)) out.push({key:'water', label:'Water', cat:'water', done:d.water >= s.waterGoal});
+  if (s.proteinGoal > 0 && !isPaused('protein', date)) out.push({key:'protein', label:'Protein', cat:'protein', done:proteinOn(date) >= s.proteinGoal});
+  return out;
+}
+const perfect = date => { const it = items(date); return it.length > 0 && it.every(i => i.done); };
+const typeName = t => ({push:'Push', pull:'Pull', legs:'Legs', run:'Run', rest:'Rest', upper:'Upper', lower:'Lower', full:'Full body'})[t] || t;
+function avg7(date){ const w = []; for (let i=0;i<7;i++){ const v = getD(addD(date, -i)).weight; if (v != null) w.push(v); } return w.length ? sum(w)/w.length : null; }
+
+/* ---------- XP ---------- */
+const TIER_XP = {Bronze:50, Silver:100, Gold:200, Platinum:500, Bonus:150};
+function xpForDay(date){
+  const d = getD(date); let x = 0;
+  for (const h of S.settings.habits) if (d.h[h.id]) x += 5;
+  if (anyWorkout(date)) x += 30;
+  if (d.weight != null) x += 10;
+  if (S.settings.waterGoal && d.water >= S.settings.waterGoal) x += 10;
+  if (S.settings.proteinGoal && proteinOn(date) >= S.settings.proteinGoal) x += 10;
+  if (d.lifts.length) x += 10;
+  if (d.sauna) x += 5;
+  if (d.squadUp) x += 25;
+  if (perfect(date)) x += 25;
+  return x;
+}
+function xpTotal(){
+  const dates = new Set(Object.keys(S.days));
+  for (const a of S.garmin.acts) if (a.date) dates.add(a.date);
+  let x = 0;
+  for (const dt of dates) if (dt <= today()) x += xpForDay(dt);
+  x += 20 * S.jobs.filter(j => j.status !== 'Saved').length;
+  x += 10 * sum(S.jobs.map(j => (j.fu || []).length));
+  for (const k in S.unlocked){ const a = ACH.find(z => z.id === k.split(':')[1]); if (a) x += TIER_XP[a.tier] || 0; }
+  return x;
+}
+const xpBalance = () => xpTotal() - sum(S.spent.map(s => s.cost));
+
+/* ---------- achievements ---------- */
+const MONTH_NAMES = ['New Year Reset','February Forge','March Momentum','April Ascent','May Mileage','June Gauntlet','July Heatwave','August Endurance','September Restart','October Iron','November Grit','December Grind'];
+const setName = mk => MONTH_NAMES[+mk.slice(5,7) - 1];
+const habitDays = (dates, id) => dates.filter(dt => getD(dt).h[id]).length;
+const amHabits = () => S.settings.habits.filter(h => h.when === 'am');
+const ACH = [
+  {id:'fresh', name:'Fresh Start', tier:'Bronze', cat:'hygiene', t:7, desc:t=>`All morning tasks done ${t} days`, m:c => c.dates.filter(dt => amHabits().every(h => getD(dt).h[h.id])).length},
+  {id:'shower', name:'Squeaky Clean', tier:'Silver', cat:'hygiene', t:28, desc:t=>`Shower ${t} days`, m:c => habitDays(c.dates, 'shower')},
+  {id:'floss', name:'Floss Boss', tier:'Silver', cat:'hygiene', t:25, desc:t=>`Floss ${t} days`, m:c => habitDays(c.dates, 'floss')},
+  {id:'minty', name:'Minty', tier:'Silver', cat:'hygiene', t:25, desc:t=>`Mouthwash ${t} days`, m:c => habitDays(c.dates, 'mouthwash')},
+  {id:'glow', name:'Glow Up', tier:'Silver', cat:'hygiene', t:25, desc:t=>`Moisturise ${t} days`, m:c => habitDays(c.dates, 'moisturise')},
+  {id:'routine', name:'Full Routine', tier:'Gold', cat:'hygiene', t:20, desc:t=>`Every hygiene task done ${t} days`, m:c => c.dates.filter(dt => S.settings.habits.every(h => getD(dt).h[h.id])).length},
+  {id:'clocked', name:'Clocked In', tier:'Bronze', cat:'workout', t:10, desc:t=>`${t} workouts`, m:c => c.dates.filter(anyWorkout).length},
+  {id:'gymrat', name:'Gym Rat', tier:'Gold', cat:'workout', t:22, desc:t=>`${t} workouts`, m:c => c.dates.filter(anyWorkout).length},
+  {id:'mileage', name:'Mileage', tier:'Silver', cat:'workout', t:40, desc:t=>`Run ${t} miles`, m:c => Math.floor(sum(c.dates.map(runMiles)))},
+  {id:'longone', name:'Long One', tier:'Silver', cat:'workout', t:1, fixed:true, desc:()=>'One run of 10+ miles', m:c => c.dates.some(dt => actsOn(dt).some(a => isRun(a) && a.distance/1609.34 >= 10) || getD(dt).runs.some(r => r.mi >= 10)) ? 1 : 0},
+  {id:'stronger', name:'Stronger', tier:'Silver', cat:'lifts', t:3, desc:t=>`Beat a lift personal best ${t} times`, m:c => prsIn(c.dates)},
+  {id:'logbook', name:'Logbook', tier:'Bronze', cat:'lifts', t:12, desc:t=>`Log ${t} strength sessions with sets`, m:c => c.dates.filter(dt => getD(dt).lifts.length).length},
+  {id:'scale', name:'On the Scale', tier:'Silver', cat:'weigh', t:25, desc:t=>`Weigh in ${t} days`, m:c => c.dates.filter(dt => getD(dt).weight != null).length},
+  {id:'trend', name:'Trending Down', tier:'Gold', cat:'weigh', t:1, fixed:true, desc:()=>'7-day average ends the month lower than it started', m:c => trendDown(c) ? 1 : 0},
+  {id:'hydrated', name:'Hydrated', tier:'Silver', cat:'water', t:25, desc:t=>`Hit your water goal ${t} days`, m:c => c.dates.filter(dt => S.settings.waterGoal && getD(dt).water >= S.settings.waterGoal).length},
+  {id:'fuelled', name:'Fuelled', tier:'Silver', cat:'protein', t:20, desc:t=>`Hit your protein target ${t} days`, m:c => c.dates.filter(dt => S.settings.proteinGoal && proteinOn(dt) >= S.settings.proteinGoal).length},
+  {id:'heat', name:'Heat Seeker', tier:'Bronze', cat:'sauna', t:12, desc:t=>`Sauna after ${t} workouts`, m:c => c.dates.filter(dt => getD(dt).sauna && anyWorkout(dt)).length},
+  {id:'outthere', name:'Out There', tier:'Bronze', cat:'jobs', t:25, desc:t=>`${t} job applications`, m:c => sum(c.dates.map(jobsOn))},
+  {id:'machine', name:'Application Machine', tier:'Gold', cat:'jobs', t:100, desc:t=>`${t} job applications`, m:c => sum(c.dates.map(jobsOn))},
+  {id:'follow', name:'Follow-Through', tier:'Silver', cat:'jobs', t:5, desc:t=>`Follow up on ${t} applications`, m:c => S.jobs.reduce((n, j) => n + (j.fu || []).filter(f => c.dates.includes(f)).length, 0)},
+  {id:'perfweek', name:'Perfect Week', tier:'Silver', cat:null, t:7, fixed:true, desc:()=>'7 Perfect Days in a row', m:c => maxRun(c.dates, perfect)},
+  {id:'locked', name:'Locked In', tier:'Gold', cat:null, t:15, hidden:true, desc:t=>`${t} Perfect Days`, m:c => c.dates.filter(perfect).length},
+  {id:'callback', name:'Callback', tier:'Bonus', cat:null, t:1, bonus:true, fixed:true, desc:()=>'Land an interview (bonus, not needed for Platinum)', m:c => S.jobs.some(j => j.interview && c.dates.includes(j.interview)) ? 1 : 0},
+  {id:'plat', name:'Platinum', tier:'Platinum', cat:null, t:1, fixed:true, plat:true, desc:()=>'Unlock every achievement in the set'}
+];
+function maxRun(dates, fn){ let best = 0, cur = 0; for (const dt of dates){ cur = fn(dt) ? cur + 1 : 0; best = Math.max(best, cur); } return best; }
+function prsIn(dates){
+  const set = new Set(dates); const best = {}; let n = 0;
+  const all = Object.keys(S.days).sort();
+  for (const dt of all){ for (const l of getD(dt).lifts){ const k = l.ex.toLowerCase(), w = +l.w || 0; if (best[k] != null && w > best[k] && set.has(dt)) n++; if (best[k] == null || w > best[k]) best[k] = w; } }
+  return n;
+}
+function trendDown(c){ const ws = c.dates.filter(dt => getD(dt).weight != null); if (ws.length < 8) return false; const a = avg7(ws[6]), b = avg7(ws[ws.length-1]); return a != null && b != null && b < a; }
+function monthDates(mk, upTo){ const n = dim(mk), out = []; for (let i=1;i<=n;i++){ const dt = `${mk}-${pad(i)}`; if (!upTo || dt <= upTo) out.push(dt); } return out; }
+const HABIT_NEED = {shower:'shower', floss:'floss', minty:'mouthwash', glow:'moisturise'};
+function scaledT(a, mk){
+  if (HABIT_NEED[a.id] && !S.settings.habits.some(h => h.id === HABIT_NEED[a.id])) return 0;
+  if (a.cat === 'protein' && !S.settings.proteinGoal) return 0;
+  if (a.cat === 'water' && !S.settings.waterGoal) return 0;
+  if (a.fixed || !a.cat) return a.t;
+  const all = monthDates(mk); const active = all.filter(dt => !isPaused(a.cat, dt)).length;
+  if (active === 0) return 0;
+  return Math.max(1, Math.round(a.t * active / all.length));
+}
+function evalMonth(mk){
+  const c = {mk, dates: monthDates(mk, today())};
+  const res = [];
+  for (const a of ACH){ if (a.plat) continue; const t = scaledT(a, mk); const v = t === 0 ? 0 : a.m(c); res.push({a, t, v, got: t === 0 ? false : v >= t, skip: t === 0}); }
+  const core = res.filter(r => !r.a.bonus && !r.skip);
+  res.push({a: ACH.find(x => x.plat), t: core.length, v: core.filter(r => r.got).length, got: core.length > 0 && core.every(r => r.got)});
+  return res;
+}
+function checkUnlocks(){
+  const mk = mkOf(today()); const fresh = [];
+  for (const r of evalMonth(mk)){ const k = mk + ':' + r.a.id; if (r.got && !S.unlocked[k]){ S.unlocked[k] = today(); fresh.push(r.a); } }
+  if (fresh.length){ save(); chime(); fresh.forEach((a, i) => setTimeout(() => toast(`🏆 <b>${esc(a.tier)} unlocked</b><br>${esc(a.name)} · +${TIER_XP[a.tier]} XP`, 4500), i * 700)); }
+}
+
+/* ---------- quotes ---------- */
+let QUOTES = [];
+async function loadQuotes(){ try { const r = await fetch('quotes.json', {cache:'no-cache'}); QUOTES = await r.json(); } catch(e){ QUOTES = []; } }
+const allQuotes = () => QUOTES.concat((S.quotes.custom || []).map(q => Object.assign({pool:'watched'}, q)));
+function anyDays(date){ const d = parseD(date); const monday = new Date(d); monday.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const r = rng(hash('wk' + ds(monday))); const a = Math.floor(r()*7); let b = Math.floor(r()*7); if (b === a) b = (a + 3) % 7; return [a, b]; }
+function quoteFor(date){
+  const Q = allQuotes(); if (!Q.length) return null;
+  const sh = S.quotes.shown;
+  if (sh[date]){ const q = Q.find(x => x.id === sh[date]); if (q) return q; }
+  const wd = (dow(date) + 6) % 7; const pool = anyDays(date).includes(wd) ? 'any' : 'watched';
+  const tones = n => { const id = sh[addD(date, -n)]; const q = id && Q.find(x => x.id === id); return q ? q.tone : null; };
+  const counts = {}; for (const k in sh) counts[sh[k]] = (counts[sh[k]] || 0) + 1;
+  let cand = Q.filter(q => q.pool === pool); if (!cand.length) cand = Q.slice();
+  const p1 = tones(1), p2 = tones(2); let heart = 0; for (let i=1;i<=6;i++) if (tones(i) === 'Heartfelt') heart++;
+  let f = cand.filter(q => !(p1 && p1 === p2 && q.tone === p1) && !(q.tone === 'Heartfelt' && (p1 === 'Heartfelt' || heart >= 2)) && q.id !== sh[addD(date, -1)]);
+  if (!f.length) f = cand;
+  const minC = Math.min(...f.map(q => counts[q.id] || 0)); f = f.filter(q => (counts[q.id] || 0) === minC);
+  const r = rng(hash(date + ':' + (S.quotes.skips[date] || 0)));
+  const weights = f.map(q => S.quotes.fav.includes(q.id) ? 3 : 1); let x = r() * sum(weights), pick = f[0];
+  for (let i=0;i<f.length;i++){ x -= weights[i]; if (x <= 0){ pick = f[i]; break; } }
+  sh[date] = pick.id; save(); return pick;
+}
+
+/* ---------- toast / sound / sheet ---------- */
+function toast(html, ms = 2600){ const el = document.createElement('div'); el.className = 't'; el.innerHTML = html; $('#toast').appendChild(el); setTimeout(() => el.remove(), ms); }
+let AC = null;
+function chime(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t0 = AC.currentTime; [523,659,784,1047].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = f; const t = t0 + i * .09; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .4); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .45); }); } catch(e) {} }
+function openSheet(title, html){ $('#sheetIn').innerHTML = `<h3>${esc(title)}<button class="icon" data-a="closeSheet">✕</button></h3>${html}`; $('#sheet').classList.remove('hidden'); }
+function closeSheet(){ $('#sheet').classList.add('hidden'); $('#sheetIn').innerHTML = ''; stopScan(); }
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+
+/* ---------- render ---------- */
+const TABS = [['today','◉','Today'],['fitness','♥','Fitness'],['jobs','✎','Jobs'],['calendar','▦','Calendar'],['trophies','🏆','Trophies']];
+function render(){
+  const T = today();
+  const titles = {today: fmtD(T), fitness:'Fitness', jobs:'Jobs', calendar:'Calendar', trophies:'Trophies', settings:'Settings'};
+  $('#top').innerHTML = `<h1>${esc(titles[UI.tab])}${UI.tab === 'today' ? `<span class="sub">${greeting()}</span>` : ''}</h1>
+    <span class="tag gold" data-a="go" data-tab="trophies">${xpBalance()} XP</span>
+    <button class="icon" data-a="pasteOpen" title="Paste from Claude">⎘</button>
+    <button class="icon" data-a="go" data-tab="settings" title="Settings">⚙︎</button>`;
+  $('#tabs').innerHTML = TABS.map(([k,i,l]) => `<button class="${UI.tab === k ? 'on' : ''}" data-a="go" data-tab="${k}"><span class="i">${i}</span>${l}</button>`).join('');
+  const V = {today: vToday, fitness: vFitness, jobs: vJobs, calendar: vCalendar, trophies: vTrophies, settings: vSettings}[UI.tab];
+  $('#view').innerHTML = V();
+  afterRender();
+}
+function greeting(){ const h = new Date().getHours(); return (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + ', Noah'; }
+function afterRender(){
+  const T = today(), d = getD(T);
+  if (squadToday(T) && !d.squadUp && nowHM() < 13*60 && coreDone(T)){ D(T).squadUp = true; save(); chime(); toast('🎮 <b>Squad Up!</b><br>Core tasks done before 1pm · +25 XP', 4000); }
+  checkUnlocks();
+  if (UI.tab === 'fitness') drawWeight();
+}
+const squadToday = date => S.events.some(e => e.kind === 'squad' && e.date === date);
+function coreDone(date){ return items(date).filter(i => ['workout','jobs'].includes(i.key) || (i.cat === 'hygiene' && i.when === 'am')).every(i => i.done); }
+
+/* ---------- TODAY ---------- */
+function ringSvg(done, total){ const p = total ? done/total : 0, r = 27, c = 2*Math.PI*r; return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#262d3a" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${p >= 1 ? '#f5b700' : '#3ecf8e'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" fill="#e9edf4" font-size="15" font-weight="700">${done}/${total}</text></svg>`; }
+function vToday(){
+  const T = today(), d = getD(T), s = S.settings, it = items(T), done = it.filter(i => i.done).length;
+  let h = '';
+  const q = quoteFor(T);
+  if (q) h += `<div class="card"><div class="quote">“${esc(q.quote)}”</div><div class="row" style="margin-top:8px"><div class="grow muted small">${esc(q.film)} (${esc(q.year)}) · <span class="tag">${esc(q.tone)}</span></div>
+    <button class="icon" data-a="favQ" data-id="${esc(q.id)}" style="color:${S.quotes.fav.includes(q.id) ? 'var(--bad)' : ''}">${S.quotes.fav.includes(q.id) ? '♥' : '♡'}</button><button class="icon" data-a="skipQ" title="Another quote">↻</button></div></div>`;
+  const ps = S.pauses.filter(p => T >= p.start && (!p.end || T <= p.end));
+  if (ps.length) h += `<div class="card paused"><div class="row"><div class="grow"><b class="blue">Paused: ${esc(ps.map(p => p.label).join(', '))}</b><div class="small muted">${esc([...new Set(ps.flatMap(p => p.cats))].map(c => CATS[c]).join(', '))}${ps[0].end ? ' · until ' + fmtD(ps[0].end) : ''}</div></div><button class="btn s" data-a="resume">Resume</button></div></div>`;
+  // prompts
+  if (!isPaused('weigh', T) && d.weight == null) h += `<div class="card prompt"><h2>⚖️ Morning weigh-in</h2><div class="small muted">After waking, after the bathroom, naked, before food or drink.</div><div class="row" style="margin-top:8px"><input id="wIn" type="number" inputmode="decimal" step="0.1" placeholder="lb"><button class="btn p" data-a="saveWeight">Save</button></div></div>`;
+  const t = dayType(T);
+  if (!isPaused('lifts', T) && ((isLiftType(t) && !d.lifts.length) || (actsOn(T).some(isStrength) && !d.lifts.length))){
+    const tt = isLiftType(t) ? t : 'push';
+    h += `<div class="card prompt"><h2>🏋️ Log today's lift: ${typeName(tt)}</h2><div class="small muted">${actsOn(T).some(isStrength) ? 'Garmin recorded a strength session. What did you lift?' : 'Pre-filled from last time. Tap ✓ to keep, or adjust.'}</div><div style="margin-top:8px"><button class="btn p" data-a="liftOpen" data-t="${tt}">Log sets</button> <button class="btn g" data-a="liftOpen" data-t="pick">Different workout</button></div></div>`;
+  }
+  const y = addD(T, -1), yd = getD(y);
+  if (!isPaused('lifts', y) && isLiftType(dayType(y)) && !yd.lifts.length && !yd.rest && !actsOn(y).some(isStrength) && Object.keys(S.days).some(k => k < T))
+    h += `<div class="card prompt"><h2>⏪ Yesterday's ${typeName(dayType(y))} day</h2><div class="small muted">No lift logged yesterday.</div><div style="margin-top:8px"><button class="btn s" data-a="liftOpen" data-t="${dayType(y)}" data-date="${y}">Log it</button> <button class="btn s g" data-a="markRest" data-date="${y}">It was a rest day</button></div></div>`;
+  if (anyWorkout(T) && !d.sauna && !d.noSauna && !isPaused('sauna', T)) h += `<div class="card prompt"><h2>🔥 Sauna?</h2><div class="row" style="gap:6px">${[10,15,20].map(m => `<button class="btn s" data-a="sauna" data-m="${m}">${m} min</button>`).join('')}<button class="btn s" data-a="sauna" data-m="custom">Other</button><button class="btn s g" data-a="noSauna">Not today</button></div></div>`;
+  const due = followUps();
+  if (due.length && !isPaused('jobs', T)) h += `<div class="card prompt"><h2>📬 Follow up (${due.length})</h2>${due.slice(0,3).map(j => `<div class="row" style="padding:6px 0"><div class="grow"><b>${esc(j.company)}</b><div class="small muted">${esc(j.role)} · ${daysBetween(lastTouch(j), T)} days</div></div><button class="btn s" data-a="followUp" data-id="${j.id}">Followed up</button></div>`).join('')}${due.length > 3 ? `<div class="small muted">+${due.length-3} more in Jobs</div>` : ''}</div>`;
+  // checklist
+  const am = it.filter(i => i.cat === 'hygiene' && i.when === 'am'), pm = it.filter(i => i.cat === 'hygiene' && i.when === 'pm'), other = it.filter(i => i.cat !== 'hygiene');
+  const chk = i => { let meta = '', a = 'tick'; if (i.key === 'jobs'){ meta = `${jobsOn(T)}/${s.jobsPerDay}`; a = 'jobAdd'; } else if (i.key === 'water'){ meta = `${d.water}/${s.waterGoal}`; a = 'water'; } else if (i.key === 'protein'){ meta = `${Math.round(proteinOn(T))}/${s.proteinGoal}g`; a = 'proteinOpen'; } else if (i.key === 'weigh'){ meta = d.weight != null ? d.weight + ' lb' : ''; a = 'weighFocus'; } else if (i.key === 'workout'){ const mi = runMiles(T); meta = mi ? mi.toFixed(1) + ' mi' : (d.lifts.length ? d.lifts.length + ' lifts' : ''); }
+    return `<div class="chk ${i.done ? 'done' : ''}" data-a="${a}" data-k="${i.key}"><div class="box">${i.done ? '✓' : ''}</div><div class="lbl">${esc(i.label)}</div><div class="meta">${meta}</div></div>`; };
+  h += `<div class="card"><div class="row"><div class="grow"><h2 style="margin:0">${perfect(T) ? '⭐ Perfect Day!' : 'Today'}</h2><div class="small muted">${typeName(t)} day${squadToday(T) ? ' · 🎮 squad 1–6pm' : ''}</div></div>${ringSvg(done, it.length)}</div></div>`;
+  if (am.length) h += `<div class="card"><h2>Morning</h2>${am.map(chk).join('')}</div>`;
+  if (other.length) h += `<div class="card"><h2>Daily<span class="r">${s.proteinGoal ? '' : '<a href="#" data-a="go" data-tab="settings">set a protein target</a>'}</span></h2>${other.map(chk).join('')}
+    <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn s" data-a="water" data-k="water">+1 water</button><button class="btn s" data-a="proteinOpen">+ Protein</button><button class="btn s" data-a="jobAdd">+ Application</button>${t === 'run' || !isLiftType(t) ? `<button class="btn s" data-a="runAdd">+ Run</button>` : ''}</div></div>`;
+  if (pm.length) h += `<div class="card"><h2>Night</h2>${pm.map(chk).join('')}</div>`;
+  // calendar today
+  const ev = eventsOn(T);
+  h += `<div class="card"><h2>Calendar<span class="r"><a href="#" data-a="evAdd" data-date="${T}">+ Add</a></span></h2>${ev.length ? ev.map(e => `<div class="row" style="padding:4px 0"><span class="tag ${e.kind === 'squad' ? 'blue' : ''}">${esc(e.time || 'All day')}${e.end ? '–' + esc(e.end) : ''}</span><div class="grow">${esc(e.title)}</div></div>`).join('') : '<div class="muted small">Nothing scheduled.</div>'}
+    <div style="margin-top:8px">${squadToday(T) ? `<button class="btn s" data-a="squadOff">Cancel squad session</button>` : `<button class="btn s" data-a="squadOn">🎮 Squad session today</button>`} <button class="btn s g" data-a="pauseOpen">⏸ Pause tasks</button></div></div>`;
+  if (dow(T) === 0) h += weekCard(T);
+  return h;
+}
+function weekCard(T){
+  const dates = Array.from({length:7}, (_, i) => addD(T, -6 + i));
+  const pd = dates.filter(perfect).length, wk = dates.filter(anyWorkout).length, ap = sum(dates.map(jobsOn));
+  const w0 = avg7(addD(T, -7)), w1 = avg7(T);
+  return `<div class="card"><h2>📊 Week in review</h2><div class="grid2"><div class="stat"><b>${pd}/7</b><span>Perfect Days</span></div><div class="stat"><b>${wk}</b><span>Workouts</span></div><div class="stat"><b>${ap}</b><span>Applications</span></div><div class="stat"><b>${w0 && w1 ? (w1 - w0 > 0 ? '+' : '') + (w1 - w0).toFixed(1) + ' lb' : '–'}</b><span>7-day avg change</span></div></div>
+    <div style="margin-top:10px"><button class="btn s" data-a="backup">Back up now</button> <span class="small muted">${S.lastBackup ? 'Last: ' + fmtD(S.lastBackup) : 'Never backed up'}</span></div></div>`;
+}
+
+/* ---------- FITNESS ---------- */
+function vFitness(){
+  const T = today(), s = S.settings; let h = '';
+  const g = S.garmin;
+  h += `<div class="card"><div class="row"><div class="grow"><b>Garmin</b><div class="small ${g.err ? 'bad' : 'muted'}">${!s.intervalsId ? 'Add your Intervals.icu keys in Settings' : g.err ? esc(g.err) : g.at ? 'Synced ' + new Date(g.at).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : 'Not synced yet'}</div></div><button class="btn s" data-a="syncGarmin">Sync</button></div></div>`;
+  const wl = S.garmin.well.slice().sort((a, b) => a.id < b.id ? 1 : -1);
+  const lw = wl.find(w => w.sleepSecs) || {}, lr = wl.find(w => w.restingHR) || {}, lh = wl.find(w => w.hrv) || {}, lst = wl.find(w => w.id === T) || {};
+  h += `<div class="grid2" style="margin:10px 0"><div class="stat"><b>${lw.sleepSecs ? (lw.sleepSecs/3600).toFixed(1) + ' h' : '–'}</b><span>Sleep${lw.sleepScore ? ' · score ' + lw.sleepScore : ''}</span></div><div class="stat"><b>${lr.restingHR || '–'}</b><span>Resting HR</span></div><div class="stat"><b>${lh.hrv ? Math.round(lh.hrv) : '–'}</b><span>HRV</span></div><div class="stat"><b>${lst.steps != null ? lst.steps.toLocaleString() : '–'}</b><span>Steps today</span></div></div>`;
+  // weight
+  const a = avg7(T), est = weightEta();
+  h += `<div class="card"><h2>Weight<span class="r">goal ${s.weightGoal} lb</span></h2><div class="grid2"><div class="stat"><b>${a ? a.toFixed(1) : '–'}</b><span>7-day average</span></div><div class="stat"><b>${est || '–'}</b><span>Estimated arrival</span></div></div><div id="wchart" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:8px"><input id="wIn2" type="number" inputmode="decimal" step="0.1" placeholder="Today's weight (lb)" value="${getD(T).weight ?? ''}"><button class="btn" data-a="saveWeight2">Save</button></div></div>`;
+  // lifts
+  const sessions = Object.keys(S.days).filter(k => S.days[k].lifts && S.days[k].lifts.length).sort().reverse().slice(0, 6);
+  h += `<div class="card"><h2>Lifting<span class="r"><a href="#" data-a="liftOpen" data-t="pick">+ Log</a></span></h2>${sessions.length ? sessions.map(dt => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${fmtD(dt)}</b><div class="small muted">${getD(dt).lifts.map(l => `${esc(l.ex)} ${l.s}×${l.r} @ ${l.w}`).join(' · ')}</div></div>`).join('') : '<div class="muted small">No lifts logged yet.</div>'}
+    ${bestsHtml()}</div>`;
+  // activities
+  const acts = S.garmin.acts.slice().sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 8);
+  h += `<div class="card"><h2>Recent activities</h2>${acts.length ? acts.map(x => `<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>${esc(x.name || x.type)}</b><div class="small muted">${fmtD(x.date)} · ${esc(x.type)}</div></div><div class="small">${x.distance ? (x.distance/1609.34).toFixed(2) + ' mi' : ''} ${x.moving_time ? Math.round(x.moving_time/60) + ' min' : ''} ${x.hr ? '· ' + Math.round(x.hr) + ' bpm' : ''}</div></div>`).join('') : '<div class="muted small">Sync Garmin to see runs and heart rate.</div>'}</div>`;
+  // sauna + protein + water
+  const wk = Array.from({length:7}, (_, i) => addD(T, -i));
+  const sa = wk.filter(dt => getD(dt).sauna);
+  h += `<div class="grid2"><div class="stat"><b>${sa.length}</b><span>Sauna sessions this week · ${sum(sa.map(dt => getD(dt).sauna))} min</span></div><div class="stat"><b>${(sum(wk.map(runMiles))).toFixed(1)}</b><span>Miles in last 7 days</span></div></div>`;
+  const pr = getD(T).protein;
+  h += `<div class="card"><h2>Protein today<span class="r">${Math.round(proteinOn(T))}${s.proteinGoal ? '/' + s.proteinGoal : ''} g</span></h2>${pr.length ? pr.map((p, i) => `<div class="row" style="padding:4px 0"><div class="grow">${esc(p.name)}</div><span>${p.g} g</span><button class="icon" data-a="protDel" data-i="${i}">✕</button></div>`).join('') : '<div class="muted small">Nothing logged yet.</div>'}<div style="margin-top:8px"><button class="btn s" data-a="proteinOpen">+ Add food</button></div></div>`;
+  return h;
+}
+function bestsHtml(){
+  const best = {};
+  for (const dt of Object.keys(S.days).sort()) for (const l of getD(dt).lifts){ const k = l.ex; if (!best[k] || +l.w > +best[k].w) best[k] = {w: l.w, r: l.r, dt}; }
+  const ks = Object.keys(best); if (!ks.length) return '';
+  return `<h2 style="margin-top:12px">Personal bests</h2>${ks.map(k => `<div class="row small" style="padding:3px 0"><div class="grow">${esc(k)}</div><b>${best[k].w} lb × ${best[k].r}</b><span class="muted">&nbsp;${fmtD(best[k].dt)}</span></div>`).join('')}`;
+}
+function weightEta(){
+  const T = today(), pts = [];
+  for (let i=27;i>=0;i--){ const dt = addD(T, -i), a = avg7(dt); if (a != null && getD(dt).weight != null) pts.push([28 - i, a]); }
+  if (pts.length < 6) return null;
+  const n = pts.length, mx = sum(pts.map(p => p[0]))/n, my = sum(pts.map(p => p[1]))/n;
+  const sl = sum(pts.map(p => (p[0]-mx)*(p[1]-my))) / sum(pts.map(p => (p[0]-mx)**2));
+  const cur = pts[n-1][1], goal = S.settings.weightGoal;
+  if (cur <= goal) return 'Reached!';
+  if (!(sl < 0)) return 'Not trending down yet';
+  const days = Math.ceil((cur - goal) / -sl);
+  return days > 730 ? '2+ years' : parseD(addD(T, days)).toLocaleDateString('en-US', {month:'short', year:'numeric'});
+}
+function drawWeight(){
+  const el = $('#wchart'); if (!el) return;
+  const T = today(), pts = [];
+  for (let i=59;i>=0;i--){ const dt = addD(T, -i); if (getD(dt).weight != null) pts.push([59 - i, avg7(dt), getD(dt).weight]); }
+  if (pts.length < 2){ el.innerHTML = '<div class="muted small">The chart appears after a few weigh-ins.</div>'; return; }
+  const goal = S.settings.weightGoal, vals = pts.flatMap(p => [p[1], p[2]]).concat(goal);
+  const lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1), W = 320, H = 140;
+  const X = i => 8 + i / 59 * (W - 16), Y = v => 10 + (hi - v) / (hi - lo) * (H - 28);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="8" x2="${W-8}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="#f5b700" stroke-dasharray="4 4" stroke-width="1"/><text x="${W-8}" y="${Y(goal) - 4}" fill="#f5b700" font-size="10" text-anchor="end">${goal} lb goal</text>
+    ${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[2])}" r="2" fill="#8b94a7"/>`).join('')}
+    <polyline fill="none" stroke="#3ecf8e" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}"/>
+    <text x="8" y="${H-4}" fill="#8b94a7" font-size="10">60 days ago</text><text x="${W-8}" y="${H-4}" fill="#8b94a7" font-size="10" text-anchor="end">today · green = 7-day avg</text></svg>`;
+}
+
+/* ---------- JOBS ---------- */
+const lastTouch = j => [j.date, ...(j.fu || [])].sort().pop();
+const followUps = () => S.jobs.filter(j => j.status === 'Applied' && daysBetween(lastTouch(j), today()) >= S.settings.followUpDays);
+const STATUSES = ['Saved','Applied','Interview','Offer','Rejected'];
+function vJobs(){
+  let h = `<div class="seg"><button class="${UI.jobsSeg === 'feed' ? 'on' : ''}" data-a="jobsSeg" data-v="feed">Job feed</button><button class="${UI.jobsSeg === 'tracker' ? 'on' : ''}" data-a="jobsSeg" data-v="tracker">Tracker (${S.jobs.length})</button></div>`;
+  if (UI.jobsSeg === 'tracker'){
+    const T = today();
+    h += `<div class="card"><div class="row"><div class="grow"><b>${jobsOn(T)}/${S.settings.jobsPerDay}</b> <span class="muted">applications today</span></div><button class="btn p s" data-a="jobAdd">+ Add</button></div></div>`;
+    for (const st of ['Interview','Offer','Applied','Saved','Rejected']){
+      const js = S.jobs.filter(j => j.status === st).sort((a, b) => a.date < b.date ? 1 : -1); if (!js.length) continue;
+      h += `<div class="card"><h2>${st}<span class="r">${js.length}</span></h2><div class="list">${js.map(j => `<div><div class="row"><div class="grow"><b>${esc(j.company)}</b> <span class="muted">· ${esc(j.role)}</span><div class="small muted">${fmtD(j.date)}${j.pay ? ' · ' + esc(j.pay) : ''}${(j.fu || []).length ? ' · followed up ' + j.fu.length + '×' : ''}${j.status === 'Applied' && daysBetween(lastTouch(j), T) >= S.settings.followUpDays ? ' · <span class="warn">follow up due</span>' : ''}</div></div>${j.link ? `<a href="${esc(j.link)}" target="_blank" rel="noopener" class="small">Open</a>` : ''}</div>
+        <div class="row" style="margin-top:6px;gap:6px"><select data-c="jobStatus" data-id="${j.id}" style="width:auto;padding:5px 8px;font-size:14px">${STATUSES.map(x => `<option ${x === j.status ? 'selected' : ''}>${x}</option>`).join('')}</select>${j.status === 'Applied' ? `<button class="btn s" data-a="followUp" data-id="${j.id}">Followed up</button>` : ''}<button class="btn s g" data-a="jobEdit" data-id="${j.id}">Edit</button></div></div>`).join('')}</div></div>`;
+    }
+    if (!S.jobs.length) h += `<div class="card muted">No applications yet. Add one, or paste JOB lines from Claude (⎘ at the top).</div>`;
+    return h;
+  }
+  const f = S.feed, s = S.settings;
+  h += `<div class="card"><div class="row"><div class="grow"><b>Matches for your resume</b><div class="small ${f.err ? 'warn' : 'muted'}">${!s.adzunaId ? 'Add Adzuna keys in Settings for Cleveland, NYC and remote. NYC city jobs work without keys.' : ''}${f.err ? ' ' + esc(f.err) : ''}${f.at ? ' Updated ' + new Date(f.at).toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'}) : ''}</div></div><button class="btn s" data-a="refreshFeed">Refresh</button></div>
+    <div style="margin-top:8px"><button class="btn s g" data-a="exportShortlist">Copy shortlist for Claude</button></div></div>`;
+  const items = f.items.filter(x => !f.dismissed.includes(x.key));
+  if (!items.length) h += `<div class="card muted small">${f.at ? 'No matches right now. Try again later, or loosen the dealbreakers in Settings.' : 'Tap Refresh to load jobs.'}</div>`;
+  for (const x of items.slice(0, 60)){
+    const saved = S.jobs.some(j => j.key === x.key);
+    h += `<div class="card"><div class="row"><div class="grow"><b>${esc(x.title)}</b><div class="small muted">${esc(x.company)} · ${esc(x.loc)}</div></div><span class="tag ${x.fit === 'Excellent' ? 'gold' : 'good'}">${x.fit}</span></div>
+      <div style="margin-top:6px">${x.payText ? `<span class="tag ${x.payKnown ? 'good' : 'warn'}">${esc(x.payText)}</span>` : ''}${x.remote ? '<span class="tag blue">Remote</span>' : ''}<span class="tag">${esc(x.source)}</span>${x.why.map(w => `<span class="tag">${esc(w)}</span>`).join('')}</div>
+      <div class="small muted" style="margin-top:6px">${esc((x.desc || '').slice(0, 220))}…</div>
+      <div class="row" style="gap:6px;margin-top:8px"><a class="btn s" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>${saved ? '<span class="tag good">In tracker</span>' : `<button class="btn s" data-a="feedSave" data-k="${esc(x.key)}">Save</button><button class="btn s p" data-a="feedApplied" data-k="${esc(x.key)}">I applied</button>`}<button class="btn s g" data-a="feedDismiss" data-k="${esc(x.key)}">Dismiss</button></div></div>`;
+  }
+  return h;
+}
+function jsonp(url){
+  return new Promise((res, rej) => {
+    const cb = 'adz_' + uid(), s = document.createElement('script');
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); rej(new Error('timed out')); }, 20000);
+    window[cb] = d => { done(); res(d); };
+    s.onerror = () => { done(); rej(new Error('network error')); };
+    s.src = url + '&callback=' + cb; document.head.appendChild(s);
+  });
+}
+function scoreJob(title, desc){
+  const t = (title || '').toLowerCase(), x = (t + ' ' + (desc || '')).toLowerCase(), s = S.settings;
+  for (const d of list(s.dealTitle)) if (t.includes(d)) return {score:-99, why:[]};
+  for (const d of list(s.dealText)) if (x.includes(d)) return {score:-99, why:[]};
+  let score = 0; const why = [];
+  for (const b of list(s.boosts)){ if (t.includes(b)){ score += 3; why.push(b); } else if (x.includes(b)){ score += 1; why.push(b); } }
+  if (/\b(entry|junior|assistant|associate|coordinator|specialist|intern)\b/.test(t)){ score += 2; why.push('early-career'); }
+  if (/\b(manager|lead|supervisor)\b/.test(t)) score -= 2;
+  return {score, why: [...new Set(why)].slice(0, 4)};
+}
+function classify(x){
+  const min = S.settings.minPay, sc = scoreJob(x.title, x.desc); if (sc.score < 4) return null;
+  const fit = sc.score >= 7 ? 'Excellent' : 'Good';
+  const mid = x.payMin && x.payMax ? (x.payMin + x.payMax) / 2 : (x.payMin || x.payMax || 0);
+  let payKnown = !!mid && !x.predicted, payText = '';
+  if (payKnown){ if (mid < min) return null; payText = x.payMin && x.payMax && x.payMin !== x.payMax ? `${money(x.payMin)}–${money(x.payMax)}` : money(mid); }
+  else { if (x.remote) return null; if (fit !== 'Excellent') return null; payText = 'Pay unknown' + (mid ? ` (est. ${money(mid)})` : ''); }
+  return Object.assign(x, {score: sc.score, why: sc.why, fit, payKnown, payText});
+}
+async function refreshFeed(quiet){
+  const s = S.settings, out = [], errs = [];
+  if (!quiet) toast('Loading jobs…');
+  const terms = 'sustainability environmental climate energy conservation youth nonprofit community outreach fundraising coordinator';
+  if (s.adzunaId && s.adzunaKey){
+    const base = `https://api.adzuna.com/v1/api/jobs/us/search/1?app_id=${encodeURIComponent(s.adzunaId)}&app_key=${encodeURIComponent(s.adzunaKey)}&results_per_page=50&full_time=1&max_days_old=30&sort_by=date`;
+    const searches = s.cities.split(';').map(c => c.trim()).filter(Boolean).map(c => ({url: base + `&what_or=${encodeURIComponent(terms)}&where=${encodeURIComponent(c)}&distance=40`, remote:false}));
+    searches.push({url: base + `&what=remote&what_or=${encodeURIComponent(terms)}&salary_min=${s.minPay}`, remote:true});
+    for (const q of searches){
+      try { const d = await jsonp(q.url); for (const r of (d.results || [])){ const ttl = r.title || '', desc = r.description || ''; out.push({key:'az' + r.id, title: ttl.replace(/<[^>]+>/g, ''), company: (r.company && r.company.display_name) || '', loc: (r.location && r.location.display_name) || '', url: r.redirect_url, desc: desc.replace(/<[^>]+>/g, ''), payMin: +r.salary_min || 0, payMax: +r.salary_max || 0, predicted: String(r.salary_is_predicted) === '1', remote: q.remote || /remote/i.test(ttl + ' ' + desc.slice(0, 200)), source:'Adzuna', date: (r.created || '').slice(0, 10)}); } }
+      catch(e){ errs.push('Adzuna: ' + e.message); }
+    }
+  }
+  try {
+    const r = await fetch('https://data.cityofnewyork.us/resource/kpav-sd4t.json?$limit=400&$order=posting_date%20DESC&full_time_part_time_indicator=F');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json(); const seen = new Set();
+    for (const j of d){ if (seen.has(j.job_id)) continue; seen.add(j.job_id); const mult = /hour/i.test(j.salary_frequency || '') ? 2080 : /day/i.test(j.salary_frequency || '') ? 260 : 1;
+      out.push({key:'nyc' + j.job_id, title: j.business_title || '', company: j.agency || 'NYC', loc: (j.work_location || 'New York, NY'), url: 'https://www.google.com/search?q=' + encodeURIComponent('NYC Jobs ' + (j.business_title || '') + ' ' + (j.agency || '') + ' ' + j.job_id), desc: (j.job_description || '') + ' ' + (j.minimum_qual_requirements || ''), payMin: (+j.salary_range_from || 0) * mult, payMax: (+j.salary_range_to || 0) * mult, predicted:false, remote:false, source:'NYC Jobs', date: (j.posting_date || '').slice(0, 10)}); }
+  } catch(e){ errs.push('NYC Jobs: ' + e.message); }
+  const seen = new Set(), res = [];
+  for (const x of out){ const k2 = (x.title + '|' + x.company).toLowerCase(); if (seen.has(k2)) continue; seen.add(k2); const c = classify(x); if (c) res.push(c); }
+  res.sort((a, b) => b.score - a.score || (a.date < b.date ? 1 : -1));
+  S.feed.items = res; S.feed.at = Date.now(); S.feed.err = errs.join(' · '); save(); render();
+  if (!quiet) toast(`${res.length} matching jobs`);
+}
+
+/* ---------- CALENDAR ---------- */
+function occurs(e, date){ if (date < e.date) return false; if (e.until && date > e.until) return false; switch(e.repeat){ case 'weekly': return dow(date) === dow(e.date); case 'monthly': return date.slice(8) === e.date.slice(8); case 'yearly': return date.slice(5) === e.date.slice(5); default: return date === e.date; } }
+const eventsOn = date => S.events.filter(e => occurs(e, date)).sort((a, b) => (a.time || '') < (b.time || '') ? -1 : 1);
+function vCalendar(){
+  const mk = UI.calMk, first = parseD(mk + '-01'), n = dim(mk), T = today(), off = (first.getDay() + 6) % 7;
+  let cells = '';
+  for (let i=0;i<off;i++) cells += '<div></div>';
+  for (let i=1;i<=n;i++){ const dt = `${mk}-${pad(i)}`, ev = eventsOn(dt), pf = dt <= T && perfect(dt), pz = S.pauses.some(p => dt >= p.start && (!p.end || dt <= p.end));
+    cells += `<div class="d ${dt === T ? 't' : ''} ${dt === UI.calSel ? 'sel' : ''} ${pz ? 'p' : ''}" data-a="calSel" data-d="${dt}">${i}<div class="dots">${pf ? '<i class="g"></i>' : ''}${ev.slice(0, 3).map(() => '<i></i>').join('')}</div></div>`; }
+  const sel = UI.calSel, ev = eventsOn(sel), it = sel <= T ? items(sel) : [];
+  return `<div class="card"><div class="row"><button class="icon" data-a="calMove" data-n="-1">‹</button><b class="grow" style="text-align:center">${fmtMk(mk)}</b><button class="icon" data-a="calMove" data-n="1">›</button></div>
+    <div class="cal">${['M','T','W','T','F','S','S'].map(x => `<div class="h">${x}</div>`).join('')}${cells}</div>
+    <div class="small muted" style="margin-top:8px"><span class="gold">●</span> Perfect Day &nbsp; ● event &nbsp; <span class="blue">■</span> paused</div></div>
+    <div class="card"><h2>${fmtD(sel)}<span class="r"><a href="#" data-a="evAdd" data-date="${sel}">+ Add event</a></span></h2>
+    ${ev.length ? ev.map(e => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${e.kind === 'squad' ? 'blue' : ''}">${esc(e.time || 'All day')}${e.end ? '–' + esc(e.end) : ''}</span><div class="grow">${esc(e.title)}${e.repeat && e.repeat !== 'none' ? ` <span class="small muted">(${e.repeat})</span>` : ''}</div><button class="icon" data-a="evDel" data-id="${e.id}">✕</button></div>`).join('') : '<div class="muted small">No events.</div>'}
+    ${it.length ? `<div class="small muted" style="margin-top:8px">${it.filter(i => i.done).length}/${it.length} tasks done · ${typeName(dayType(sel))} day${anyWorkout(sel) ? ' · workout ✓' : ''}</div>` : ''}
+    <div style="margin-top:8px">${squadToday(sel) ? '' : `<button class="btn s" data-a="squadOn" data-date="${sel}">🎮 Squad session this day</button>`}</div></div>`;
+}
+
+/* ---------- TROPHIES ---------- */
+function vTrophies(){
+  const mk = mkOf(today()), res = evalMonth(mk), left = dim(mk) - +today().slice(8) ;
+  const core = res.filter(r => !r.a.bonus && !r.a.plat && !r.skip), got = core.filter(r => r.got).length;
+  let h = `<div class="card"><div class="row"><div class="grow"><b style="font-size:18px">${setName(mk)}</b><div class="small muted">${fmtMk(mk)} · ${left} day${left === 1 ? '' : 's'} left · locks at midnight on the last day</div></div><div style="text-align:right"><b class="gold" style="font-size:20px">${got}/${core.length}</b><div class="small muted">unlocked</div></div></div><div class="bar"><i style="width:${core.length ? got/core.length*100 : 0}%"></i></div></div>`;
+  h += `<div class="card">${res.map(r => achRow(r, mk, true)).join('')}</div>`;
+  // shop
+  h += `<div class="card"><h2>Rewards shop<span class="r gold">${xpBalance()} XP</span></h2>${S.shop.map(i => `<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><div class="grow">${esc(i.name)}</div><span class="small muted">${i.cost} XP</span><button class="btn s ${xpBalance() >= i.cost ? 'p' : ''}" data-a="redeem" data-id="${i.id}" ${xpBalance() >= i.cost ? '' : 'disabled'}>Redeem</button></div>`).join('')}
+    <div class="small muted" style="margin-top:8px">Edit rewards and prices in Settings. ${S.spent.length ? 'Last redeemed: ' + esc(S.spent[S.spent.length-1].name) + ' (' + fmtD(S.spent[S.spent.length-1].date) + ')' : ''}</div></div>`;
+  // cabinet
+  const months = new Set(Object.keys(S.days).map(mkOf)); S.jobs.forEach(j => months.add(mkOf(j.date)));
+  const past = [...months].filter(m => m < mk).sort().reverse();
+  h += `<div class="card"><h2>Trophy Cabinet</h2>${past.length ? past.map(m => { const r = evalMonthPast(m), c = r.filter(x => !x.a.bonus && !x.a.plat && !x.skip), g = c.filter(x => x.got).length, pl = r.find(x => x.a.plat).got;
+    return `<details style="padding:6px 0;border-bottom:1px solid var(--line)"><summary><b>${fmtMk(m)}</b> · ${setName(m)} · ${g}/${c.length} (${c.length ? Math.round(g/c.length*100) : 0}%) ${pl ? '<span class="tag gold">Platinum</span>' : ''}</summary>${r.map(x => achRow(x, m, false)).join('')}</details>`; }).join('') : '<div class="muted small">Finished months appear here, with earned trophies in gold and missed ones marked Expired.</div>'}</div>`;
+  return h;
+}
+function evalMonthPast(mk){ const c = {mk, dates: monthDates(mk)}; const res = []; for (const a of ACH){ if (a.plat) continue; const t = scaledT(a, mk); const v = t === 0 ? 0 : a.m(c); res.push({a, t, v, got: t > 0 && v >= t, skip: t === 0}); } const core = res.filter(r => !r.a.bonus && !r.skip); res.push({a: ACH.find(x => x.plat), t: core.length, v: core.filter(r => r.got).length, got: core.length > 0 && core.every(r => r.got)}); return res; }
+function achRow(r, mk, live){
+  const a = r.a, hidden = a.hidden && !r.got, k = mk + ':' + a.id, when = S.unlocked[k];
+  const icon = {Bronze:'🥉', Silver:'🥈', Gold:'🥇', Platinum:'🏆', Bonus:'⭐'}[a.tier];
+  const cls = r.got ? 'got' : (!live ? 'miss' : '');
+  const pct = r.t ? Math.min(100, r.v / r.t * 100) : 0;
+  return `<div class="ach ${cls}"><div class="medal ${a.tier}">${r.got ? icon : (hidden ? '?' : '')}</div><div class="grow"><b>${hidden ? '???' : esc(a.name)}</b> <span class="small muted">${a.tier}</span>
+    <div class="small muted">${r.skip ? 'Not active this month (paused or target off)' : hidden ? 'Hidden until unlocked' : esc(a.plat ? a.desc() : a.desc(r.t))}${r.got && when ? ' · unlocked ' + fmtD(when) : ''}${!r.got && !live && !r.skip ? ' · Expired' : ''}</div>
+    ${live && !r.got && !hidden && !r.skip ? `<div class="bar"><i style="width:${pct}%"></i></div><div class="small muted">${Math.min(r.v, r.t)}/${r.t}</div>` : ''}</div></div>`;
+}
+
+/* ---------- SETTINGS ---------- */
+function vSettings(){
+  const s = S.settings;
+  const inp = (k, label, type = 'text', ph = '') => `<label class="f">${label}</label><input data-c="set" data-k="${k}" type="${type}" value="${esc(s[k])}" placeholder="${esc(ph)}" ${type === 'password' ? 'autocomplete="off"' : ''}>`;
+  let h = `<div class="card"><h2>Connections</h2><div class="small muted">Keys stay on this phone only. They are never in the app's code.</div>
+    ${inp('intervalsId', 'Intervals.icu Athlete ID', 'text', 'i123456')}${inp('intervalsKey', 'Intervals.icu API key', 'password')}
+    ${inp('adzunaId', 'Adzuna Application ID')}${inp('adzunaKey', 'Adzuna Application Key', 'password')}
+    <div style="margin-top:10px"><button class="btn s" data-a="syncGarmin">Test Garmin sync</button> <button class="btn s" data-a="refreshFeed">Test job feed</button></div></div>`;
+  h += `<div class="card"><h2>Targets</h2><div class="grid2"><div>${inp('jobsPerDay', 'Applications per day', 'number')}</div><div>${inp('waterGoal', 'Water (glasses/day)', 'number')}</div><div>${inp('proteinGoal', 'Protein target (g/day, 0 = off)', 'number')}</div><div>${inp('weightGoal', 'Goal weight (lb)', 'number')}</div><div>${inp('followUpDays', 'Follow up after (days)', 'number')}</div><div>${inp('minPay', 'Minimum pay ($/yr)', 'number')}</div></div></div>`;
+  h += `<div class="card"><h2>Hygiene checklist</h2>${s.habits.map((x, i) => `<div class="row" style="margin:6px 0"><input data-c="habitName" data-i="${i}" value="${esc(x.name)}"><select data-c="habitWhen" data-i="${i}" style="width:110px"><option value="am" ${x.when === 'am' ? 'selected' : ''}>Morning</option><option value="pm" ${x.when === 'pm' ? 'selected' : ''}>Night</option></select><button class="icon" data-a="habitDel" data-i="${i}">✕</button></div>`).join('')}<button class="btn s" data-a="habitAdd">+ Add task</button></div>`;
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], types = ['push','pull','legs','upper','lower','full','run','rest'];
+  h += `<div class="card"><h2>Weekly split</h2>${[1,2,3,4,5,6,0].map(d => `<div class="row" style="margin:5px 0"><div class="grow">${days[d]}</div><select data-c="split" data-d="${d}" style="width:140px">${types.map(t => `<option value="${t}" ${s.split[d] === t ? 'selected' : ''}>${typeName(t)}</option>`).join('')}</select></div>`).join('')}
+    ${Object.keys(s.workouts).map(k => `<label class="f">${typeName(k)} exercises (one per line)</label><textarea data-c="workout" data-k="${k}">${esc(s.workouts[k].join('\n'))}</textarea>`).join('')}</div>`;
+  h += `<div class="card"><h2>My Foods (protein)</h2>${S.foods.map(f => `<div class="row" style="padding:4px 0"><div class="grow small">${esc(f.name)}</div><span class="small">${f.g} g</span><button class="icon" data-a="foodDel" data-id="${f.id}">✕</button></div>`).join('')}
+    <div class="row" style="margin-top:6px"><input id="fName" placeholder="Food and portion"><input id="fG" type="number" inputmode="decimal" placeholder="g" style="width:80px"><button class="btn s" data-a="foodAdd">Add</button></div><div class="small muted" style="margin-top:6px">Starter values are approximate. Use the packet label when you have it.</div></div>`;
+  h += `<div class="card"><h2>Rewards shop</h2>${S.shop.map(i => `<div class="row" style="margin:5px 0"><input data-c="shopName" data-id="${i.id}" value="${esc(i.name)}"><input data-c="shopCost" data-id="${i.id}" type="number" value="${i.cost}" style="width:90px"><button class="icon" data-a="shopDel" data-id="${i.id}">✕</button></div>`).join('')}<button class="btn s" data-a="shopAdd">+ Add reward</button></div>`;
+  h += `<div class="card"><h2>Job feed</h2>${inp('cities', 'Cities (separate with ;)')}<label class="f">Boost words</label><textarea data-c="set" data-k="boosts">${esc(s.boosts)}</textarea><label class="f">Dealbreakers in the job title</label><textarea data-c="set" data-k="dealTitle">${esc(s.dealTitle)}</textarea><label class="f">Dealbreakers anywhere in the posting</label><textarea data-c="set" data-k="dealText">${esc(s.dealText)}</textarea></div>`;
+  h += `<div class="card"><h2>Movie quotes</h2><div class="small muted">${QUOTES.length} quotes loaded · ${S.quotes.fav.length} favourites · ${(S.quotes.custom || []).length} added on this phone</div><div class="row" style="margin-top:8px"><input id="qText" placeholder="Quote"></div><div class="row" style="margin-top:6px"><input id="qFilm" placeholder="Film"><input id="qYear" placeholder="Year" style="width:80px"><select id="qTone" style="width:120px"><option>Grit</option><option>Funny</option><option>Calm</option><option>Heartfelt</option></select></div><button class="btn s" style="margin-top:6px" data-a="quoteAdd">Add quote</button></div>`;
+  h += `<div class="card"><h2>Data</h2><div class="small muted">Everything is stored on this phone. Deleting the home screen icon deletes it, so back up weekly.</div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn s p" data-a="backup">Back up to Files</button><button class="btn s" data-a="restoreOpen">Restore</button><button class="btn s" data-a="exportOpen">Export for Claude</button><button class="btn s" data-a="pasteOpen">Paste from Claude</button><button class="btn s" data-a="pauseOpen">Pause tasks</button></div><div class="small muted" style="margin-top:8px">${S.lastBackup ? 'Last backup ' + fmtD(S.lastBackup) : 'Never backed up'}</div><input type="file" id="restoreFile" accept="application/json,.json" class="hide"></div>`;
+  return h;
+}
+
+/* ---------- GARMIN ---------- */
+async function syncGarmin(quiet){
+  const s = S.settings; if (!s.intervalsId || !s.intervalsKey){ if (!quiet) toast('Add your Intervals.icu keys in Settings first'); return; }
+  const id = s.intervalsId.trim(), auth = 'Basic ' + btoa('API_KEY:' + s.intervalsKey.trim()), T = today();
+  const get = async p => { const r = await fetch('https://intervals.icu/api/v1/athlete/' + encodeURIComponent(id) + p, {headers:{Authorization: auth}}); if (r.status === 401 || r.status === 403) throw new Error('Intervals.icu rejected the key (check Athlete ID and key)'); if (!r.ok) throw new Error('Intervals.icu error ' + r.status); return r.json(); };
+  try {
+    const acts = await get(`/activities?oldest=${addD(T, -120)}&newest=${T}`);
+    S.garmin.acts = (acts || []).map(a => ({id: a.id, date: (a.start_date_local || '').slice(0, 10), type: a.type, name: a.name, distance: a.distance || 0, moving_time: a.moving_time || 0, hr: a.average_heartrate || 0}));
+    const well = await get(`/wellness?oldest=${addD(T, -60)}&newest=${T}`);
+    S.garmin.well = (well || []).map(w => ({id: w.id, sleepSecs: w.sleepSecs, sleepScore: w.sleepScore, restingHR: w.restingHR, hrv: w.hrv, steps: w.steps}));
+    S.garmin.at = Date.now(); S.garmin.err = ''; save(); if (!quiet) toast('Garmin synced');
+  } catch(e){ S.garmin.err = /fetch|network|load/i.test(e.message) ? 'Could not reach Intervals.icu (network or browser blocked it)' : e.message; save(); if (!quiet) toast(esc(S.garmin.err)); }
+  render();
+}
+
+/* ---------- sheets: lifts ---------- */
+function lastLift(ex, before){ const ks = Object.keys(S.days).filter(k => k < before).sort().reverse(); for (const k of ks){ const l = getD(k).lifts.find(x => x.ex.toLowerCase() === ex.toLowerCase()); if (l) return l; } return null; }
+function liftSheet(type, date){
+  date = date || today();
+  if (type === 'pick'){ openSheet('Which workout?', Object.keys(S.settings.workouts).map(k => `<button class="btn" style="margin:4px" data-a="liftOpen" data-t="${k}" data-date="${date}">${typeName(k)}</button>`).join('')); return; }
+  const exs = (S.settings.workouts[type] || []).slice(); const existing = getD(date).lifts;
+  for (const l of existing) if (!exs.some(e => e.toLowerCase() === l.ex.toLowerCase())) exs.push(l.ex);
+  const rows = exs.map((ex, i) => { const cur = existing.find(l => l.ex.toLowerCase() === ex.toLowerCase()), last = lastLift(ex, date), v = cur || last || {s:3, r:10, w:''};
+    return `<div class="lift"><input type="checkbox" data-row="${i}" ${cur || !existing.length ? 'checked' : ''} style="width:20px;height:20px"><div class="n">${esc(ex)}<div class="small muted">${last ? `last: ${last.s}×${last.r} @ ${last.w}` : 'first time'}</div></div><input data-f="s" data-row="${i}" type="number" inputmode="numeric" value="${v.s}" aria-label="sets"><input data-f="r" data-row="${i}" type="number" inputmode="numeric" value="${v.r}" aria-label="reps"><input data-f="w" data-row="${i}" type="number" inputmode="decimal" value="${v.w}" placeholder="lb" aria-label="weight"></div>`; }).join('');
+  openSheet(`${typeName(type)} · ${fmtD(date)}`, `<div class="lift small muted" style="border:0"><span></span><span>Exercise</span><span>Sets</span><span>Reps</span><span>Weight</span></div>${rows}
+    <div class="row" style="margin-top:8px"><input id="liftExtra" placeholder="Add another exercise"><button class="btn s" data-a="liftExtra" data-t="${type}" data-date="${date}">Add</button></div>
+    <div class="row" style="gap:6px;margin-top:10px"><button class="btn s" data-a="liftBump" data-n="5">+5 lb all</button><button class="btn s" data-a="liftBump" data-n="-5">−5 lb all</button></div>
+    <button class="btn p" style="width:100%;margin-top:12px" data-a="liftSave" data-date="${date}" data-names="${esc(JSON.stringify(exs))}">Save session</button>
+    <div class="small muted" style="margin-top:8px">Tip: start a Strength activity on your watch so Garmin records time and heart rate.</div>`);
+}
+
+/* ---------- sheets: protein ---------- */
+let scanReader = null;
+function proteinSheet(tab){
+  tab = tab || 'mine';
+  const seg = `<div class="seg">${[['mine','My Foods'],['search','Search'],['scan','Barcode'],['manual','Manual']].map(([k,l]) => `<button class="${tab === k ? 'on' : ''}" data-a="protTab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  let body = '';
+  if (tab === 'mine') body = `<div>${S.foods.map(f => `<button class="foodbtn" data-a="protAdd" data-name="${esc(f.name)}" data-g="${f.g}">${esc(f.name)} · <b>${f.g}g</b></button>`).join('')}</div><div class="small muted" style="margin-top:8px">Edit this list in Settings. Values are approximate.</div>`;
+  if (tab === 'search') body = `<div class="row"><input id="offQ" placeholder="e.g. Fairlife milk, Quest bar"><button class="btn s" data-a="offSearch">Search</button></div><div id="offRes" style="margin-top:8px" class="small muted">Searches Open Food Facts (packaged foods). For plain foods like eggs or chicken, My Foods is quicker.</div>`;
+  if (tab === 'scan') body = `<video id="scanVid" playsinline muted></video><div class="row" style="margin-top:8px"><input id="bcIn" inputmode="numeric" placeholder="Or type the barcode number"><button class="btn s" data-a="bcLookup">Look up</button></div><div id="bcRes" class="small muted" style="margin-top:8px">Point the camera at the barcode.</div>`;
+  if (tab === 'manual') body = `<input id="mName" placeholder="What did you eat?"><div class="row" style="margin-top:6px"><input id="mG" type="number" inputmode="decimal" placeholder="Protein (g)"><button class="btn s p" data-a="protManual">Add</button></div><label class="row small" style="margin-top:8px"><input type="checkbox" id="mSave" style="width:auto"> Also save to My Foods</label><div class="small muted" style="margin-top:8px">Not sure? Describe or photograph the meal to Claude and paste the PROTEIN line it gives you.</div>`;
+  openSheet('Add protein', seg + body);
+  if (tab === 'scan') startScan();
+}
+async function startScan(){
+  try {
+    if (!window.ZXing){ await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'; s.onload = res; s.onerror = () => rej(new Error('Could not load the scanner')); document.head.appendChild(s); }); }
+    const vid = $('#scanVid'); if (!vid) return;
+    scanReader = new ZXing.BrowserMultiFormatReader();
+    await scanReader.decodeFromConstraints({video:{facingMode:'environment'}}, vid, (result) => { if (result){ const code = result.getText(); stopScan(); const i = $('#bcIn'); if (i) i.value = code; lookupBarcode(code); } });
+  } catch(e){ const r = $('#bcRes'); if (r) r.textContent = 'Camera unavailable (' + e.message + '). Type the barcode number instead.'; }
+}
+function stopScan(){ try { scanReader && scanReader.reset(); } catch(e) {} scanReader = null; }
+async function lookupBarcode(code){
+  const r = $('#bcRes'); if (r) r.textContent = 'Looking up ' + code + '…';
+  try { const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,brands,nutriments,serving_size`); const d = await res.json();
+    if (!d.product) throw new Error('not found'); offShow([d.product], '#bcRes'); }
+  catch(e){ if (r) r.textContent = 'Product not found. Try Search or Manual.'; }
+}
+function offShow(products, target){
+  const el = $(target); if (!el) return;
+  const rows = products.map(p => { const n = p.nutriments || {}; const per = n.proteins_serving != null ? {g: +n.proteins_serving, lab: 'per serving' + (p.serving_size ? ' (' + p.serving_size + ')' : '')} : n.proteins_100g != null ? {g: +n.proteins_100g, lab: 'per 100 g'} : null; if (!per) return ''; const name = [p.brands && p.brands.split(',')[0], p.product_name].filter(Boolean).join(' ');
+    return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>${esc(name || 'Unnamed')}</b><div class="small muted">${per.g.toFixed(1)} g ${esc(per.lab)}</div></div>${[0.5,1,2].map(m => `<button class="btn s" data-a="protAdd" data-name="${esc(name + (m !== 1 ? ' ×' + m : ''))}" data-g="${(per.g*m).toFixed(1)}" data-save="${esc(name)}|${per.g.toFixed(1)}">${m === 0.5 ? '½' : m}×</button>`).join('')}</div>`; }).filter(Boolean);
+  el.innerHTML = rows.length ? rows.join('') : 'No protein info found for that product.';
+}
+
+/* ---------- paste / export ---------- */
+function parsePaste(text){
+  let date = today(); const ops = [], bad = [];
+  for (const raw of text.split('\n')){ const line = raw.trim(); if (!line) continue; let m;
+    if ((m = line.match(/^#DASH\s+(\d{4}-\d{2}-\d{2})/i))){ date = m[1]; continue; }
+    if ((m = line.match(/^WEIGHT\s+([\d.]+)/i))){ ops.push({t:'weight', date, v:+m[1], txt:`Weight ${m[1]} lb`}); continue; }
+    if ((m = line.match(/^LIFT\s+(.+?)\s*\|\s*(\d+)\s*x\s*(\d+)\s*(?:@\s*([\d.]+))?/i))){ ops.push({t:'lift', date, ex:m[1], s:+m[2], r:+m[3], w:+(m[4] || 0), txt:`${m[1]} ${m[2]}×${m[3]} @ ${m[4] || 0}`}); continue; }
+    if ((m = line.match(/^RUN\s+([\d.]+)\s*(mi|km)?/i))){ const mi = (m[2] || 'mi').toLowerCase() === 'km' ? +m[1]/1.609 : +m[1]; ops.push({t:'run', date, mi, txt:`Run ${mi.toFixed(2)} mi`}); continue; }
+    if ((m = line.match(/^TASK\s+(.+?)(\s+done)?$/i))){ const n = m[1].toLowerCase(); const h = S.settings.habits.find(x => n.includes(x.name.toLowerCase()) || x.name.toLowerCase().includes(n) || x.id.includes(n)); if (h) ops.push({t:'task', date, id:h.id, txt:`✓ ${h.name}${h.when === 'pm' ? ' (night)' : ''}`}); else bad.push(line); continue; }
+    if ((m = line.match(/^EVENT\s+(\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}:\d{2}))?\s*\|\s*(.+)$/i))){ ops.push({t:'event', date:m[1], time:m[2] || '', title:m[3], txt:`Event ${m[1]} ${m[2] || ''} ${m[3]}`}); continue; }
+    if ((m = line.match(/^JOB\s+(.+)$/i))){ const p = m[1].split('|').map(x => x.trim()); const st = STATUSES.find(x => x.toLowerCase() === (p[2] || 'applied').toLowerCase()) || 'Applied'; const dm = (p[4] || '').match(/\d{4}-\d{2}-\d{2}/); ops.push({t:'job', date: dm ? dm[0] : date, company:p[0], role:p[1] || '', status:st, link:(p[3] || '').match(/^https?:/) ? p[3] : '', txt:`Job: ${p[0]} · ${p[1] || ''} (${st})`}); continue; }
+    if ((m = line.match(/^PROTEIN\s+(.+?)\s*\|\s*([\d.]+)\s*g?/i))){ ops.push({t:'protein', date, name:m[1], g:+m[2], txt:`Protein ${m[1]} ${m[2]} g`}); continue; }
+    if ((m = line.match(/^WATER\s+(\d+)/i))){ ops.push({t:'water', date, v:+m[1], txt:`Water +${m[1]}`}); continue; }
+    if ((m = line.match(/^SAUNA\s+(\d+)/i))){ ops.push({t:'sauna', date, v:+m[1], txt:`Sauna ${m[1]} min`}); continue; }
+    if ((m = line.match(/^QUOTE\s+(.+?)\s*\|\s*(.+?)\s*\|\s*(\d{4})\s*\|\s*(Grit|Funny|Calm|Heartfelt)/i))){ ops.push({t:'quote', q:m[1].replace(/^["“]|["”]$/g, ''), film:m[2], year:m[3], tone:m[4][0].toUpperCase() + m[4].slice(1).toLowerCase(), txt:`Quote: ${m[2]}`}); continue; }
+    bad.push(line);
+  }
+  return {ops, bad};
+}
+let PENDING = null;
+function applyOps(ops){
+  for (const o of ops){
+    if (o.t === 'weight') D(o.date).weight = o.v;
+    if (o.t === 'lift'){ const d = D(o.date); d.lifts = d.lifts.filter(l => l.ex.toLowerCase() !== o.ex.toLowerCase()); d.lifts.push({ex:o.ex, s:o.s, r:o.r, w:o.w}); }
+    if (o.t === 'run') D(o.date).runs.push({mi:o.mi});
+    if (o.t === 'task') D(o.date).h[o.id] = true;
+    if (o.t === 'event') S.events.push({id:uid(), date:o.date, time:o.time, title:o.title, repeat:'none'});
+    if (o.t === 'job') S.jobs.push({id:uid(), company:o.company, role:o.role, date:o.date, status:o.status, link:o.link, fu:[]});
+    if (o.t === 'protein') D(o.date).protein.push({name:o.name, g:o.g});
+    if (o.t === 'water') D(o.date).water += o.v;
+    if (o.t === 'sauna') D(o.date).sauna = o.v;
+    if (o.t === 'quote') (S.quotes.custom ||= []).push({id:'c' + uid(), quote:o.q, film:o.film, year:o.year, tone:o.tone, pool:'watched'});
+  }
+  save();
+}
+function exportText(n){
+  const T = today(); let out = `Noah's dashboard export · last ${n} days (to ${T})\nGoal weight ${S.settings.weightGoal} lb · ${S.settings.jobsPerDay} applications/day target\n\n`;
+  for (let i=n-1;i>=0;i--){ const dt = addD(T, -i), d = getD(dt), it = items(dt);
+    const parts = [`${dt} (${typeName(dayType(dt))})`, `tasks ${it.filter(x => x.done).length}/${it.length}`];
+    if (d.weight != null) parts.push(`weight ${d.weight}`);
+    const mi = runMiles(dt); if (mi) parts.push(`run ${mi.toFixed(1)} mi`);
+    if (d.lifts.length) parts.push('lifts: ' + d.lifts.map(l => `${l.ex} ${l.s}x${l.r}@${l.w}`).join(', '));
+    if (d.sauna) parts.push(`sauna ${d.sauna}m`); if (d.water) parts.push(`water ${d.water}`); const p = proteinOn(dt); if (p) parts.push(`protein ${Math.round(p)}g`);
+    const j = jobsOn(dt); if (j) parts.push(`applications ${j}`);
+    out += parts.join(' · ') + '\n'; }
+  const wl = S.garmin.well.filter(w => w.id >= addD(T, -n + 1)); if (wl.length) out += `\nGarmin: avg sleep ${(sum(wl.map(w => w.sleepSecs || 0))/Math.max(1, wl.filter(w => w.sleepSecs).length)/3600).toFixed(1)} h, avg resting HR ${Math.round(sum(wl.map(w => w.restingHR || 0))/Math.max(1, wl.filter(w => w.restingHR).length))}\n`;
+  const open = S.jobs.filter(j => ['Applied','Interview','Offer'].includes(j.status)); if (open.length) out += `\nOpen applications (${open.length}):\n` + open.map(j => `- ${j.company} · ${j.role} · ${j.status} · applied ${j.date}`).join('\n') + '\n';
+  return out;
+}
+async function copyText(t){ try { await navigator.clipboard.writeText(t); toast('Copied. Paste it into Claude.'); } catch(e){ openSheet('Copy this', `<textarea style="min-height:300px">${esc(t)}</textarea>`); } }
+
+/* ---------- backup ---------- */
+async function backup(){
+  const data = Object.assign({}, S, {feed: Object.assign({}, S.feed, {items: []})});
+  const name = `dashboard-backup-${today()}.json`, blob = new Blob([JSON.stringify(data)], {type:'application/json'});
+  try { const file = new File([blob], name, {type:'application/json'}); if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:name}); S.lastBackup = today(); save(); render(); return; } } catch(e){ if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); S.lastBackup = today(); save(); render();
+}
+
+/* ---------- actions ---------- */
+const A = {
+  go: el => { UI.tab = el.dataset.tab; closeSheet(); render(); window.scrollTo(0, 0); },
+  closeSheet,
+  tick: el => { const k = el.dataset.k, T = today(); if (k.startsWith('h:')){ const d = D(T), id = k.slice(2); d.h[id] = !d.h[id]; } else if (k === 'workout'){ const d = D(T); d.workout = !workoutDone(T); } save(); render(); },
+  weighFocus: () => { const i = $('#wIn'); if (i) i.focus(); else { UI.tab = 'fitness'; render(); } },
+  saveWeight: () => { const v = parseFloat($('#wIn').value); if (!(v > 50 && v < 700)) return toast('Enter your weight in lb'); D(today()).weight = v; save(); render(); },
+  saveWeight2: () => { const v = parseFloat($('#wIn2').value); if (!(v > 50 && v < 700)) return toast('Enter your weight in lb'); D(today()).weight = v; save(); render(); toast('Saved'); },
+  water: () => { D(today()).water++; save(); render(); if (getD(today()).water === S.settings.waterGoal) toast('💧 Water goal hit'); },
+  favQ: el => { const id = el.dataset.id, f = S.quotes.fav; const i = f.indexOf(id); i >= 0 ? f.splice(i, 1) : f.push(id); save(); render(); },
+  skipQ: () => { const T = today(); S.quotes.skips[T] = (S.quotes.skips[T] || 0) + 1; delete S.quotes.shown[T]; save(); render(); },
+  liftOpen: el => liftSheet(el.dataset.t, el.dataset.date),
+  liftBump: el => { document.querySelectorAll('#sheetIn input[data-f="w"]').forEach(i => { if (i.value !== '') i.value = Math.max(0, +i.value + +el.dataset.n); }); },
+  liftExtra: el => { const n = $('#liftExtra').value.trim(); if (!n) return; const t = el.dataset.t; if (S.settings.workouts[t] && !S.settings.workouts[t].includes(n)) S.settings.workouts[t].push(n); save(); liftSheet(t, el.dataset.date); },
+  liftSave: el => { const date = el.dataset.date, names = JSON.parse(el.dataset.names), d = D(date); const out = [];
+    names.forEach((ex, i) => { const on = $(`#sheetIn input[type=checkbox][data-row="${i}"]`); if (!on || !on.checked) return; const g = f => $(`#sheetIn input[data-f="${f}"][data-row="${i}"]`).value; out.push({ex, s:+g('s') || 0, r:+g('r') || 0, w:+g('w') || 0}); });
+    if (!out.length) return toast('Tick at least one exercise'); d.lifts = out; delete d.rest; save(); closeSheet(); render(); toast('💪 Session saved'); },
+  markRest: el => { D(el.dataset.date).rest = true; save(); render(); },
+  sauna: el => { let m = el.dataset.m; if (m === 'custom'){ m = prompt('Minutes in the sauna?'); if (!m) return; } D(today()).sauna = +m; save(); render(); toast('🔥 Logged. Drink some water.'); },
+  noSauna: () => { D(today()).noSauna = true; save(); render(); },
+  runAdd: () => { const v = prompt('Run distance in miles (Garmin runs sync automatically)'); if (!v || !(+v > 0)) return; D(today()).runs.push({mi:+v}); save(); render(); },
+  proteinOpen: () => proteinSheet('mine'),
+  protTab: el => { stopScan(); proteinSheet(el.dataset.v); },
+  protAdd: el => { D(today()).protein.push({name:el.dataset.name, g:+el.dataset.g}); if (el.dataset.save && confirm('Save this to My Foods too?')){ const [n, g] = el.dataset.save.split('|'); S.foods.push({id:uid(), name:n, g:+g}); } save(); closeSheet(); render(); toast(`+${el.dataset.g} g protein`); },
+  protManual: () => { const n = $('#mName').value.trim() || 'Food', g = +$('#mG').value; if (!(g > 0)) return toast('Enter grams of protein'); D(today()).protein.push({name:n, g}); if ($('#mSave').checked) S.foods.push({id:uid(), name:n, g}); save(); closeSheet(); render(); },
+  protDel: el => { getD(today()).protein.splice(+el.dataset.i, 1); save(); render(); },
+  offSearch: async () => { const q = $('#offQ').value.trim(); if (!q) return; $('#offRes').textContent = 'Searching…'; try { const r = await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&json=1&page_size=12&fields=product_name,brands,nutriments,serving_size`); const d = await r.json(); offShow(d.products || [], '#offRes'); } catch(e){ $('#offRes').textContent = 'Search failed. Check your connection.'; } },
+  bcLookup: () => { const c = $('#bcIn').value.trim(); if (c) lookupBarcode(c); },
+  jobAdd: () => jobSheet(),
+  jobEdit: el => jobSheet(S.jobs.find(j => j.id === el.dataset.id)),
+  jobSave: el => { const id = el.dataset.id; const v = k => $('#j_' + k).value.trim(); if (!v('company')) return toast('Add the company'); let j = S.jobs.find(x => x.id === id); if (!j){ j = {id:uid(), fu:[]}; S.jobs.push(j); } Object.assign(j, {company:v('company'), role:v('role'), date:v('date') || today(), link:v('link'), pay:v('pay'), status:v('status')}); if (j.status === 'Interview' && !j.interview) j.interview = today(); save(); closeSheet(); render(); },
+  jobDel: el => { if (!confirm('Delete this application?')) return; S.jobs = S.jobs.filter(j => j.id !== el.dataset.id); save(); closeSheet(); render(); },
+  followUp: el => { const j = S.jobs.find(x => x.id === el.dataset.id); (j.fu ||= []).push(today()); save(); render(); toast('Follow-up logged · +10 XP'); },
+  jobsSeg: el => { UI.jobsSeg = el.dataset.v; render(); },
+  refreshFeed: () => refreshFeed(),
+  feedSave: el => feedToTracker(el.dataset.k, 'Saved'),
+  feedApplied: el => feedToTracker(el.dataset.k, 'Applied'),
+  feedDismiss: el => { S.feed.dismissed.push(el.dataset.k); save(); render(); },
+  exportShortlist: () => { const xs = S.feed.items.filter(x => !S.feed.dismissed.includes(x.key)).slice(0, 15); copyText('Job shortlist from my dashboard. Which should I apply to, and can you tailor my resume?\n\n' + xs.map((x, i) => `${i+1}. ${x.title} · ${x.company} · ${x.loc} · ${x.payText} · ${x.url}`).join('\n')); },
+  syncGarmin: () => syncGarmin(false),
+  calSel: el => { UI.calSel = el.dataset.d; render(); },
+  calMove: el => { const [y, m] = UI.calMk.split('-').map(Number); const d = new Date(y, m - 1 + +el.dataset.n, 1); UI.calMk = ds(d).slice(0, 7); render(); },
+  evAdd: el => openSheet('New event', `<label class="f">Title</label><input id="e_title"><div class="grid2"><div><label class="f">Date</label><input id="e_date" type="date" value="${el.dataset.date || today()}"></div><div><label class="f">Time (optional)</label><input id="e_time" type="time"></div></div><label class="f">Repeats</label><select id="e_rep"><option value="none">Never</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select><button class="btn p" style="width:100%;margin-top:12px" data-a="evSave">Save</button>`),
+  evSave: () => { const t = $('#e_title').value.trim(); if (!t) return toast('Add a title'); S.events.push({id:uid(), title:t, date:$('#e_date').value || today(), time:$('#e_time').value, repeat:$('#e_rep').value}); save(); closeSheet(); render(); },
+  evDel: el => { if (!confirm('Delete this event' + (S.events.find(e => e.id === el.dataset.id).repeat !== 'none' ? ' (all repeats)' : '') + '?')) return; S.events = S.events.filter(e => e.id !== el.dataset.id); save(); render(); },
+  squadOn: el => { const d = el.dataset.date || today(); S.events.push({id:uid(), kind:'squad', title:'Squad session (Fortnite)', date:d, time:'13:00', end:'18:00', repeat:'none'}); save(); render(); toast('🎮 Squad session added. Get core tasks done before 1pm for Squad Up.'); },
+  squadOff: () => { const T = today(); S.events = S.events.filter(e => !(e.kind === 'squad' && e.date === T)); save(); render(); },
+  pauseOpen: () => openSheet('Pause tasks', `<div class="small muted">Paused tasks leave Today, streaks freeze, and monthly targets shrink to fit.</div>
+    <div class="row" style="gap:6px;margin:10px 0"><button class="btn s" data-a="pausePreset" data-p="holiday">Holiday</button><button class="btn s" data-a="pausePreset" data-p="sick">Sick</button></div>
+    ${Object.entries(CATS).map(([k, l]) => `<label class="row" style="padding:5px 0"><input type="checkbox" class="pc" value="${k}" style="width:auto"> ${l}</label>`).join('')}
+    <div class="grid2"><div><label class="f">From</label><input id="p_start" type="date" value="${today()}"></div><div><label class="f">Until (blank = until I resume)</label><input id="p_end" type="date"></div></div>
+    <label class="f">Name</label><input id="p_label" value="Custom pause"><button class="btn p" style="width:100%;margin-top:12px" data-a="pauseSave">Start pause</button>`),
+  pausePreset: el => { const p = {holiday:['workout','lifts','weigh','jobs','sauna'], sick:['workout','lifts','weigh','sauna']}[el.dataset.p]; document.querySelectorAll('.pc').forEach(c => c.checked = p.includes(c.value)); $('#p_label').value = el.dataset.p === 'holiday' ? 'Holiday' : 'Sick'; },
+  pauseSave: () => { const cats = [...document.querySelectorAll('.pc')].filter(c => c.checked).map(c => c.value); if (!cats.length) return toast('Pick what to pause'); S.pauses.push({id:uid(), cats, start:$('#p_start').value || today(), end:$('#p_end').value || '', label:$('#p_label').value || 'Pause'}); save(); closeSheet(); render(); },
+  resume: () => { const T = today(), y = addD(T, -1); S.pauses.forEach(p => { if (T >= p.start && (!p.end || T <= p.end)){ if (p.start >= T) p.dead = true; else p.end = y; } }); S.pauses = S.pauses.filter(p => !p.dead); save(); render(); toast('Welcome back'); },
+  redeem: el => { const i = S.shop.find(x => x.id === el.dataset.id); if (xpBalance() < i.cost) return; if (!confirm(`Redeem "${i.name}" for ${i.cost} XP?`)) return; S.spent.push({date:today(), name:i.name, cost:i.cost}); save(); chime(); render(); toast(`🎁 <b>Enjoy it!</b><br>${esc(i.name)}`, 3500); },
+  habitAdd: () => { S.settings.habits.push({id:'h' + uid(), name:'New task', when:'am'}); save(); render(); },
+  habitDel: el => { if (!confirm('Remove this task?')) return; S.settings.habits.splice(+el.dataset.i, 1); save(); render(); },
+  foodAdd: () => { const n = $('#fName').value.trim(), g = +$('#fG').value; if (!n || !(g > 0)) return toast('Add a name and grams'); S.foods.push({id:uid(), name:n, g}); save(); render(); },
+  foodDel: el => { S.foods = S.foods.filter(f => f.id !== el.dataset.id); save(); render(); },
+  shopAdd: () => { S.shop.push({id:uid(), name:'New reward', cost:500}); save(); render(); },
+  shopDel: el => { S.shop = S.shop.filter(f => f.id !== el.dataset.id); save(); render(); },
+  quoteAdd: () => { const q = $('#qText').value.trim(), f = $('#qFilm').value.trim(); if (!q || !f) return toast('Add the quote and film'); (S.quotes.custom ||= []).push({id:'c' + uid(), quote:q, film:f, year:$('#qYear').value.trim(), tone:$('#qTone').value, pool:'watched'}); save(); render(); toast('Quote added'); },
+  backup: () => backup(),
+  restoreOpen: () => $('#restoreFile').click(),
+  exportOpen: () => openSheet('Export for Claude', `<div class="row" style="gap:6px"><button class="btn" data-a="exportCopy" data-n="7">Last 7 days</button><button class="btn" data-a="exportCopy" data-n="30">Last 30 days</button></div><div class="small muted" style="margin-top:8px">Copies a text summary. Paste it into Claude for a check-in.</div>`),
+  exportCopy: el => { copyText(exportText(+el.dataset.n)); closeSheet(); },
+  pasteOpen: () => openSheet('Paste from Claude', `<textarea id="pasteIn" style="min-height:180px" placeholder="#DASH 2026-12-02&#10;WEIGHT 200.0&#10;LIFT Bench Press | 3x8 @ 135&#10;PROTEIN Chicken bowl | 42g&#10;JOB Acme | Analyst | applied | https://…"></textarea><button class="btn p" style="width:100%;margin-top:10px" data-a="pastePreview">Preview</button><div id="pastePrev"></div>`),
+  pastePreview: () => { const r = parsePaste($('#pasteIn').value); PENDING = r.ops; $('#pastePrev').innerHTML = `<div class="card">${r.ops.length ? r.ops.map(o => `<div class="small">✓ ${esc(o.txt)}${o.date && o.t !== 'quote' ? ` <span class="muted">(${o.date})</span>` : ''}</div>`).join('') : '<div class="small muted">Nothing recognised.</div>'}${r.bad.length ? `<div class="small warn" style="margin-top:6px">Skipped ${r.bad.length} line(s):<br>${r.bad.map(esc).join('<br>')}</div>` : ''}</div>${r.ops.length ? `<button class="btn p" style="width:100%" data-a="pasteApply">Add ${r.ops.length} item(s)</button>` : ''}`; },
+  pasteApply: () => { if (!PENDING) return; applyOps(PENDING); toast(`Added ${PENDING.length} item(s)`); PENDING = null; closeSheet(); render(); }
+};
+function jobSheet(j){
+  j = j || {company:'', role:'', date:today(), link:'', pay:'', status:'Applied'};
+  openSheet(j.id ? 'Edit application' : 'New application', `<label class="f">Company</label><input id="j_company" value="${esc(j.company)}"><label class="f">Role</label><input id="j_role" value="${esc(j.role)}">
+    <div class="grid2"><div><label class="f">Date applied</label><input id="j_date" type="date" value="${esc(j.date)}"></div><div><label class="f">Status</label><select id="j_status">${STATUSES.map(s => `<option ${s === j.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div></div>
+    <label class="f">Link</label><input id="j_link" value="${esc(j.link)}"><label class="f">Pay</label><input id="j_pay" value="${esc(j.pay || '')}" placeholder="e.g. $58k">
+    <button class="btn p" style="width:100%;margin-top:12px" data-a="jobSave" data-id="${j.id || ''}">Save</button>${j.id ? `<button class="btn g d" style="width:100%;margin-top:6px" data-a="jobDel" data-id="${j.id}">Delete</button>` : ''}`);
+}
+function feedToTracker(key, status){ const x = S.feed.items.find(i => i.key === key); if (!x) return; S.jobs.push({id:uid(), key, company:x.company, role:x.title, date:today(), link:x.url, pay:x.payText, status, fu:[]}); save(); render(); toast(status === 'Applied' ? 'Added to tracker · +20 XP' : 'Saved to tracker'); }
+
+document.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el) return; const fn = A[el.dataset.a]; if (!fn) return; if (el.tagName === 'A') e.preventDefault(); fn(el, e); });
+document.addEventListener('change', e => {
+  const el = e.target, c = el.dataset && el.dataset.c, s = S.settings;
+  if (el.id === 'restoreFile' && el.files[0]){ const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d.days || !d.settings) throw 0; if (!confirm('Replace everything on this phone with this backup?')) return; localStorage.setItem(KEY, JSON.stringify(d)); load(); render(); toast('Backup restored'); } catch(x){ toast('That file is not a dashboard backup'); } }; r.readAsText(el.files[0]); el.value = ''; return; }
+  if (!c) return;
+  if (c === 'set'){ const k = el.dataset.k; s[k] = el.type === 'number' ? +el.value : el.value; }
+  if (c === 'habitName') s.habits[+el.dataset.i].name = el.value;
+  if (c === 'habitWhen') s.habits[+el.dataset.i].when = el.value;
+  if (c === 'split'){ s.split[el.dataset.d] = el.value; const t = el.value; if (isLiftType(t) && !s.workouts[t]) s.workouts[t] = []; }
+  if (c === 'workout') s.workouts[el.dataset.k] = el.value.split('\n').map(x => x.trim()).filter(Boolean);
+  if (c === 'shopName') S.shop.find(i => i.id === el.dataset.id).name = el.value;
+  if (c === 'shopCost') S.shop.find(i => i.id === el.dataset.id).cost = +el.value || 0;
+  if (c === 'jobStatus'){ const j = S.jobs.find(x => x.id === el.dataset.id); j.status = el.value; if (el.value === 'Interview' && !j.interview) j.interview = today(); save(); render(); return; }
+  save();
+  if (['habitName','habitWhen','split'].includes(c)) render();
+});
+
+/* ---------- boot ---------- */
+let lastDay = today();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; if (today() !== lastDay){ lastDay = today(); UI.calSel = today(); UI.calMk = mkOf(today()); } render(); if (Date.now() - S.garmin.at > 30*60e3) syncGarmin(true); });
+(async () => {
+  await loadQuotes(); render();
+  if (S.settings.intervalsId && Date.now() - S.garmin.at > 30*60e3) syncGarmin(true);
+  if (!S.feed.at || Date.now() - S.feed.at > 12*3600e3) refreshFeed(true).catch(() => {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+[
+ {
+  "id": "qbaa624b0",
+  "quote": "Fear is the mind-killer.",
+  "film": "Dune",
+  "year": "2021",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qde2cec99",
+  "quote": "I'm vengeance.",
+  "film": "The Batman",
+  "year": "2022",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qa82cdcce",
+  "quote": "Why do we fall, Bruce? So we can learn to pick ourselves up.",
+  "film": "Batman Begins",
+  "year": "2005",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q99247e31",
+  "quote": "It's not who I am underneath, but what I do that defines me.",
+  "film": "Batman Begins",
+  "year": "2005",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q840654a8",
+  "quote": "Get busy living, or get busy dying.",
+  "film": "The Shawshank Redemption",
+  "year": "1994",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q703411ee",
+  "quote": "Mankind was born on Earth. It was never meant to die here.",
+  "film": "Interstellar",
+  "year": "2014",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qce0ba2ed",
+  "quote": "I'm gonna have to science the s*** out of this.",
+  "film": "The Martian",
+  "year": "2015",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q392a59b2",
+  "quote": "Not quite my tempo.",
+  "film": "Whiplash",
+  "year": "2014",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q80f69dce",
+  "quote": "There are no two words in the English language more harmful than \"good job.\"",
+  "film": "Whiplash",
+  "year": "2014",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q62632b5d",
+  "quote": "What we do in life echoes in eternity.",
+  "film": "Gladiator",
+  "year": "2000",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qd62d4bfc",
+  "quote": "Are you not entertained?",
+  "film": "Gladiator",
+  "year": "2000",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q2bbc38a0",
+  "quote": "Oh, what a day! What a lovely day!",
+  "film": "Mad Max: Fury Road",
+  "year": "2015",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q205eda46",
+  "quote": "Witness me!",
+  "film": "Mad Max: Fury Road",
+  "year": "2015",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q579c8ac5",
+  "quote": "I can't carry it for you, but I can carry you!",
+  "film": "The Lord of the Rings: The Return of the King",
+  "year": "2003",
+  "tone": "Heartfelt",
+  "pool": "watched"
+ },
+ {
+  "id": "qe8b03751",
+  "quote": "Earn this.",
+  "film": "Saving Private Ryan",
+  "year": "1998",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q62a5dcc8",
+  "quote": "Do. Or do not. There is no try.",
+  "film": "The Empire Strikes Back",
+  "year": "1980",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q8479b793",
+  "quote": "Use the Force, Luke.",
+  "film": "Star Wars",
+  "year": "1977",
+  "tone": "Calm",
+  "pool": "watched"
+ },
+ {
+  "id": "q0c19aab2",
+  "quote": "I'm one with the Force. The Force is with me.",
+  "film": "Rogue One: A Star Wars Story",
+  "year": "2016",
+  "tone": "Calm",
+  "pool": "watched"
+ },
+ {
+  "id": "q48000a4e",
+  "quote": "Yeah, I'm thinking I'm back.",
+  "film": "John Wick: Chapter 3 – Parabellum",
+  "year": "2019",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qd7eb7e13",
+  "quote": "It's only after we've lost everything that we're free to do anything.",
+  "film": "Fight Club",
+  "year": "1999",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qf89721a5",
+  "quote": "Why so serious?",
+  "film": "The Dark Knight",
+  "year": "2008",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q96619f5f",
+  "quote": "It's hard not to be romantic about baseball.",
+  "film": "Moneyball",
+  "year": "2011",
+  "tone": "Calm",
+  "pool": "watched"
+ },
+ {
+  "id": "q259f9d9f",
+  "quote": "Carpe diem. Seize the day, boys.",
+  "film": "Dead Poets Society",
+  "year": "1989",
+  "tone": "Heartfelt",
+  "pool": "watched"
+ },
+ {
+  "id": "q8c9cc2f3",
+  "quote": "It's not your fault.",
+  "film": "Good Will Hunting",
+  "year": "1997",
+  "tone": "Heartfelt",
+  "pool": "watched"
+ },
+ {
+  "id": "q636b9cc2",
+  "quote": "I can do this all day.",
+  "film": "Captain America: The First Avenger",
+  "year": "2011",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qc0082b76",
+  "quote": "On your left.",
+  "film": "Captain America: The Winter Soldier",
+  "year": "2014",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q8c9c2a9d",
+  "quote": "Avengers... assemble.",
+  "film": "Avengers: Endgame",
+  "year": "2019",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q59a2b565",
+  "quote": "Wakanda forever!",
+  "film": "Black Panther",
+  "year": "2018",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q73d46204",
+  "quote": "We know each other. He's a friend from work!",
+  "film": "Thor: Ragnarok",
+  "year": "2017",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q7fb871eb",
+  "quote": "I am Groot.",
+  "film": "Guardians of the Galaxy",
+  "year": "2014",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q9525c87f",
+  "quote": "Maximum effort.",
+  "film": "Deadpool",
+  "year": "2016",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q8676f26b",
+  "quote": "With great power, there must also come great responsibility.",
+  "film": "Spider-Man: No Way Home",
+  "year": "2021",
+  "tone": "Heartfelt",
+  "pool": "watched"
+ },
+ {
+  "id": "q991d8185",
+  "quote": "I'm gonna do my own thing.",
+  "film": "Spider-Man: Across the Spider-Verse",
+  "year": "2023",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q29c822d5",
+  "quote": "Anyone can wear the mask.",
+  "film": "Spider-Man: Into the Spider-Verse",
+  "year": "2018",
+  "tone": "Heartfelt",
+  "pool": "watched"
+ },
+ {
+  "id": "q37d9861d",
+  "quote": "Just keep swimming.",
+  "film": "Finding Nemo",
+  "year": "2003",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q1f161a8e",
+  "quote": "To infinity and beyond!",
+  "film": "Toy Story",
+  "year": "1995",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q10749655",
+  "quote": "Anyone can cook.",
+  "film": "Ratatouille",
+  "year": "2007",
+  "tone": "Calm",
+  "pool": "watched"
+ },
+ {
+  "id": "qcb96bb4b",
+  "quote": "Adventure is out there!",
+  "film": "Up",
+  "year": "2009",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q63de98d6",
+  "quote": "Ogres are like onions.",
+  "film": "Shrek",
+  "year": "2001",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "qa98c1b72",
+  "quote": "Did we just become best friends?",
+  "film": "Step Brothers",
+  "year": "2008",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q76f0217a",
+  "quote": "The greater good.",
+  "film": "Hot Fuzz",
+  "year": "2007",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "qf5ebeb1b",
+  "quote": "May the Schwartz be with you!",
+  "film": "Spaceballs",
+  "year": "1987",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "qcd9dd501",
+  "quote": "Roads? Where we're going, we don't need roads.",
+  "film": "Back to the Future",
+  "year": "1985",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q8ba8b160",
+  "quote": "Keep the change, ya filthy animal.",
+  "film": "Home Alone",
+  "year": "1990",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q2cf47a31",
+  "quote": "You're gonna need a bigger boat.",
+  "film": "Jaws",
+  "year": "1975",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q5e0ebfcd",
+  "quote": "Snakes. Why'd it have to be snakes?",
+  "film": "Raiders of the Lost Ark",
+  "year": "1981",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "qd14edeac",
+  "quote": "Run, Forrest! Run!",
+  "film": "Forrest Gump",
+  "year": "1994",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q51194aff",
+  "quote": "I gotta keep breathing. Because tomorrow the sun will rise.",
+  "film": "Cast Away",
+  "year": "2000",
+  "tone": "Calm",
+  "pool": "watched"
+ },
+ {
+  "id": "qa26e45ac",
+  "quote": "You mustn't be afraid to dream a little bigger, darling.",
+  "film": "Inception",
+  "year": "2010",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qcb3ea9cd",
+  "quote": "I'm gonna make him an offer he can't refuse.",
+  "film": "The Godfather",
+  "year": "1972",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "qba537a59",
+  "quote": "Please, be kind. Especially when we don't know what's going on.",
+  "film": "Everything Everywhere All at Once",
+  "year": "2022",
+  "tone": "Heartfelt",
+  "pool": "watched"
+ },
+ {
+  "id": "qc20e1053",
+  "quote": "Don't have a good day. Have a great day.",
+  "film": "Free Guy",
+  "year": "2021",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q16228e07",
+  "quote": "What's happened's happened.",
+  "film": "Tenet",
+  "year": "2020",
+  "tone": "Calm",
+  "pool": "watched"
+ },
+ {
+  "id": "qc755519f",
+  "quote": "As long as you can still grab a breath, you fight.",
+  "film": "The Revenant",
+  "year": "2015",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q3c2ee813",
+  "quote": "Life, uh, finds a way.",
+  "film": "Jurassic Park",
+  "year": "1993",
+  "tone": "Calm",
+  "pool": "watched"
+ },
+ {
+  "id": "qbcd8a135",
+  "quote": "Rule #1: Cardio.",
+  "film": "Zombieland",
+  "year": "2009",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q09f8cd9b",
+  "quote": "Rule #18: Limber up.",
+  "film": "Zombieland",
+  "year": "2009",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q55d92434",
+  "quote": "Manners maketh man.",
+  "film": "Kingsman: The Secret Service",
+  "year": "2014",
+  "tone": "Calm",
+  "pool": "watched"
+ },
+ {
+  "id": "q7feeb3c9",
+  "quote": "Tonight we dine in hell!",
+  "film": "300",
+  "year": "2006",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qa68e8c6b",
+  "quote": "All work and no play makes Jack a dull boy.",
+  "film": "The Shining",
+  "year": "1980",
+  "tone": "Funny",
+  "pool": "watched"
+ },
+ {
+  "id": "q4ce261b9",
+  "quote": "Be nice.",
+  "film": "Road House",
+  "year": "1989",
+  "tone": "Calm",
+  "pool": "watched"
+ },
+ {
+  "id": "qe883e7a7",
+  "quote": "One step at a time. One punch at a time. One round at a time.",
+  "film": "Creed",
+  "year": "2015",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "qdd87cc18",
+  "quote": "Failure is not an option.",
+  "film": "Apollo 13",
+  "year": "1995",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q212dfe34",
+  "quote": "Never give up, never surrender!",
+  "film": "Galaxy Quest",
+  "year": "1999",
+  "tone": "Grit",
+  "pool": "watched"
+ },
+ {
+  "id": "q26d35ed0",
+  "quote": "There are no accidents.",
+  "film": "Kung Fu Panda",
+  "year": "2008",
+  "tone": "Calm",
+  "pool": "any"
+ },
+ {
+  "id": "q694160c3",
+  "quote": "I feel the need... the need for speed!",
+  "film": "Top Gun",
+  "year": "1986",
+  "tone": "Funny",
+  "pool": "any"
+ },
+ {
+  "id": "q24cbfe38",
+  "quote": "If you ain't first, you're last.",
+  "film": "Talladega Nights: The Ballad of Ricky Bobby",
+  "year": "2006",
+  "tone": "Funny",
+  "pool": "any"
+ },
+ {
+  "id": "q558016d8",
+  "quote": "If you build it, he will come.",
+  "film": "Field of Dreams",
+  "year": "1989",
+  "tone": "Calm",
+  "pool": "any"
+ },
+ {
+  "id": "q7a03acef",
+  "quote": "Smiling's my favorite.",
+  "film": "Elf",
+  "year": "2003",
+  "tone": "Funny",
+  "pool": "any"
+ },
+ {
+  "id": "q0353ce00",
+  "quote": "Left side! Strong side!",
+  "film": "Remember the Titans",
+  "year": "2000",
+  "tone": "Grit",
+  "pool": "any"
+ },
+ {
+  "id": "qde3abe3b",
+  "quote": "Don't ever let somebody tell you you can't do something.",
+  "film": "The Pursuit of Happyness",
+  "year": "2006",
+  "tone": "Grit",
+  "pool": "any"
+ },
+ {
+  "id": "qde06d3dd",
+  "quote": "Show me the money!",
+  "film": "Jerry Maguire",
+  "year": "1996",
+  "tone": "Funny",
+  "pool": "any"
+ },
+ {
+  "id": "q4052a410",
+  "quote": "Sell me this pen.",
+  "film": "The Wolf of Wall Street",
+  "year": "2013",
+  "tone": "Funny",
+  "pool": "any"
+ },
+ {
+  "id": "q664c7a2a",
+  "quote": "Feel the rhythm! Feel the rhyme! Get on up, it's bobsled time!",
+  "film": "Cool Runnings",
+  "year": "1993",
+  "tone": "Funny",
+  "pool": "any"
+ },
+ {
+  "id": "qc26a0217",
+  "quote": "Great moments are born from great opportunity.",
+  "film": "Miracle",
+  "year": "2004",
+  "tone": "Grit",
+  "pool": "any"
+ },
+ {
+  "id": "q84682828",
+  "quote": "If you can dodge a wrench, you can dodge a ball.",
+  "film": "Dodgeball: A True Underdog Story",
+  "year": "2004",
+  "tone": "Funny",
+  "pool": "any"
+ },
+ {
+  "id": "q8d34e18a",
+  "quote": "Looks like somebody's got a case of the Mondays.",
+  "film": "Office Space",
+  "year": "1999",
+  "tone": "Funny",
+  "pool": "any"
+ },
+ {
+  "id": "q921e263d",
+  "quote": "Stay classy, San Diego.",
+  "film": "Anchorman: The Legend of Ron Burgundy",
+  "year": "2004",
+  "tone": "Funny",
+  "pool": "any"
+ }
+]
